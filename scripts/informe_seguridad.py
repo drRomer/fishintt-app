@@ -104,7 +104,9 @@ def main():
                  "el repositorio, que permiten repetirlas. PS-01 a PS-08 y PS-10 se ejecutaron sobre "
                  "una base PostgreSQL local (PGlite) cargada con los tres archivos SQL del proyecto; "
                  "el esquema de autenticación del proveedor se reemplazó por un sustituto mínimo. "
-                 "No se ejecutaron contra la base de datos de producción. PS-09 requiere un servicio "
+                 "Las pruebas dinámicas no se ejecutaron contra la base de datos de producción; en ella "
+                 "se verificó por consulta que las siete tablas tienen activado el control por fila "
+                 "y que las tres de la Red Protegida no declaran políticas. PS-09 requiere un servicio "
                  "interno simulado y se ejecutó contra la aplicación en un equipo local. PS-11 a "
                  "PS-14 se ejecutaron contra el entorno desplegado. PS-15 se evaluó por inspección "
                  "del código.")
@@ -172,6 +174,7 @@ def main():
         ("A5.6 Envenenamiento antes de la corrección (PS-10)", "ps-10-antes.log"),
         ("A5.7 Envenenamiento después de la corrección (PS-10)", "ps-10-despues.log"),
         ("A5.8 Claves en el código del navegador (PS-14)", "ps-14-secretos.log"),
+        ("A5.9 Control de acceso en la base de producción", "politicas-produccion.log"),
     ]:
         registro(doc, titulo, log(nombre))
 

@@ -1,0 +1,23 @@
+Políticas en la base de producción (consultadas por el equipo en Supabase, 8-dic-2026)
+select tablename, policyname from pg_policies where schemaname = 'public' order by 1;
+
+  profiles            Users can view own profile
+  profiles            Users can update own profile
+  reports             Users can view own reports
+  reports             Authenticated users can create reports
+  threat_signatures   Threat signatures are public to read
+  url_scans           Users can view own scans
+  url_scans           Users can create own scans
+
+  protected_networks, network_members, member_alerts: sin políticas.
+
+select relname as tabla, relrowsecurity as rls_activo from pg_class
+where relnamespace = 'public'::regnamespace and relkind = 'r' order by 1;
+
+  member_alerts       true
+  network_members     true
+  profiles            true
+  protected_networks  true
+  reports             true
+  threat_signatures   true
+  url_scans           true
