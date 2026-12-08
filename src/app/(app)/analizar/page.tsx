@@ -126,6 +126,10 @@ function AnalizarContent() {
             >
               <Shield className="w-5 h-5" /> Analizar enlace
             </button>
+            <p className="text-xs text-navy-400 text-center">
+              Para verificarlo, el enlace se envía completo a Google Safe Browsing y VirusTotal.
+              No analices enlaces que contengan tus datos personales o claves.
+            </p>
 
             {/* Tips */}
             <div className="bg-white rounded-2xl shadow-card p-5 mt-4">

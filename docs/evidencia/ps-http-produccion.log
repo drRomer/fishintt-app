@@ -1,0 +1,23 @@
+Pruebas por HTTP contra https://fishintt-app.vercel.app — 2026-12-08T19:45:17.275Z
+
+PS-11  Entradas inválidas en la API
+  esperado: HTTP 400, sin trazas internas
+  obtenido: 
+    cuerpo vacío: HTTP 400
+    cadena en blanco: HTTP 400
+    JSON roto: HTTP 400
+    tipo incorrecto: HTTP 400
+    enlace de 5.000 caracteres: HTTP 400
+  estado:   PASA
+
+PS-12  Cabeceras de seguridad
+  esperado: las cinco presentes
+  obtenido: las cinco presentes
+  estado:   PASA
+
+PS-13  Ráfaga de 50 solicitudes a la API
+  esperado: aparece HTTP 429
+  obtenido: 38×400, 12×429
+  estado:   PASA
+
+RESUMEN: todas las pruebas pasan.
