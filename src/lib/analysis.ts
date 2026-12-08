@@ -384,6 +384,9 @@ export interface CommunityHit {
   reportCount: number;
 }
 
+/** Reportes exactos necesarios para que la comunidad marque en rojo. */
+const UMBRAL_REPORTES = 3;
+
 export function scoreUrl(a: UrlAnatomy, community?: CommunityHit | null): AnalysisResult {
   const reasons: string[] = [];
   let raw = 100;
@@ -465,9 +468,15 @@ export function scoreUrl(a: UrlAnatomy, community?: CommunityHit | null): Analys
   }
 
   // Influencia de la base de datos comunitaria (reportes de usuarios).
-  if (community) {
+  // Los reportes se aceptan sin cuenta, así que no pueden mandar solos: nunca
+  // pisan a la lista oficial, y hacen falta varios para marcar en rojo.
+  if (community && isOfficial) {
+    reasons.push(
+      "Hay reportes de usuarios sobre este sitio, pero es un dominio oficial verificado. Desconfía de cómo llegaste al enlace"
+    );
+  } else if (community) {
     if (community.matchType === "exacto") {
-      raw = Math.min(raw, 12);
+      raw = Math.min(raw, community.reportCount >= UMBRAL_REPORTES ? 12 : 55);
       reasons.unshift(
         `⚠ Reportado por la comunidad ${community.reportCount} ${
           community.reportCount === 1 ? "vez" : "veces"

@@ -132,6 +132,14 @@ La landing (`/`) entra directo a `/home` ("Entrar gratis") sin muro de login. An
 - El `BottomNav` tiene **cinco pestañas y no debe crecer** (es el máximo cómodo en móvil). "Aprende" apunta a `/academia`, que es la puerta de toda la zona formativa: `educacion` (material de referencia), `ejemplos` y `evaluacion` cuelgan de ella y se marcan en el nav con el campo `extra` del item.
 - Tema claro/oscuro gestionado por `components/ThemeProvider.tsx` (`localStorage` `fishintt_theme`, clase `dark` en `<html>`). El modo oscuro vive en `globals.css` con jerarquía de superficies.
 
+### Seguridad: lo que las pruebas PS encontraron (no deshacer)
+
+`npm run seguridad` corre PS-01 a PS-08 (acceso cruzado, con los SQL reales sobre PGlite), el filtro anti-SSRF y PS-10 (envenenamiento). `scripts/seguridad/ps-http.mjs` cubre SSRF, entradas, cabeceras y límite de solicitudes contra un servidor corriendo. Los registros van en `docs/evidencia/`. En diciembre 2026 fallaban SSRF, envenenamiento, cabeceras, límite y JSON roto; quedaron corregidos así:
+
+- **Toda conexión hacia un enlace del usuario pasa por `src/lib/server/red-segura.ts`** (`headSeguro`, `lookupPublico`). No usar `fetch` directo contra la URL analizada: es SSRF.
+- **Los reportes comunitarios nunca pisan a la lista oficial** y hacen falta `UMBRAL_REPORTES` (3) exactos para marcar en rojo. Como son anónimos, un sitio fuera de la lista sigue siendo envenenable con 3 reportes: riesgo residual declarado.
+- El límite de `/api/analyze` (30/min) vive en memoria de cada instancia; no es global.
+
 ## Gotchas
 
 - **No prometer en la UI lo que el producto no hace.** `operador/` se renombró a **`ayuda/`** y se le quitaron el "Asistente IA" y el "Operador humano": ambos eran botones muertos, y una mesa de ayuda no va a existir porque el proyecto es gratuito y sin ingresos. Quedó el protocolo de emergencia (Ley 20.009 + PDI) y las FAQs, que sí están respaldados. En la misma pasada se corrigieron dos FAQs de `education.ts` que mentían: una decía que "nuestro equipo" revisa los reportes (son automáticos, vía `register_threat`) y otra que se aplica "un modelo de inteligencia artificial entrenado" (no existe tal modelo). Prometer un chat que no responde, en una app de seguridad, destruye la confianza que el producto busca construir — y además le da la razón al evaluador que marca afirmaciones sin respaldo.

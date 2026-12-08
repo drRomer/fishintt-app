@@ -2,6 +2,8 @@ import tls from "node:tls";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getDomainAgeDays, detectarLookalike, dominioResuelve } from "@/lib/server/dominio";
+import { headSeguro, lookupPublico } from "@/lib/server/red-segura";
+import { excedeLimite } from "@/lib/server/limite";
 import {
   buildAnatomy,
   buildSignature,
@@ -13,6 +15,8 @@ import {
 } from "@/lib/analysis";
 
 export const runtime = "nodejs";
+
+const MAX_LARGO_URL = 2048;
 
 // -----------------------------------------------------------------------------
 // Cliente Supabase server-side (anon key, solo lectura pública + RPC)
@@ -31,20 +35,9 @@ async function expandUrl(start: string): Promise<string | null> {
   let current = start;
   try {
     for (let hop = 0; hop < 5; hop++) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 4000);
-      let res: Response;
-      try {
-        res = await fetch(current, {
-          method: "HEAD",
-          redirect: "manual",
-          signal: controller.signal,
-          headers: { "User-Agent": "Mozilla/5.0 (compatible; FishintBot/1.0)" },
-        });
-      } finally {
-        clearTimeout(timer);
-      }
-      const loc = res.headers.get("location");
+      // headSeguro rechaza direcciones privadas en cada salto.
+      const res = await headSeguro(current, 4000);
+      const loc = res.location;
       if (res.status >= 300 && res.status < 400 && loc) {
         current = new URL(loc, current).toString();
         continue;
@@ -273,6 +266,7 @@ function conectarTls(host: string): Promise<CadenaTls | null> {
       port: 443,
       servername: host,
       rejectUnauthorized: true,
+      lookup: lookupPublico,
     });
     socket.setTimeout(5000);
     socket.on("secureConnect", () => terminar({ valido: true, motivo: "" }));
@@ -472,10 +466,22 @@ function applyThreatIntel(
 // POST /api/analyze
 // -----------------------------------------------------------------------------
 export async function POST(req: NextRequest) {
+  const origen = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
+  const espera = excedeLimite(origen);
+  if (espera) {
+    return NextResponse.json(
+      { error: "Demasiadas solicitudes. Espera un momento." },
+      { status: 429, headers: { "Retry-After": String(espera) } }
+    );
+  }
   try {
-    const { url } = await req.json();
+    const cuerpo = await req.json().catch(() => null);
+    const url = cuerpo?.url;
     if (!url || typeof url !== "string" || !url.trim()) {
       return NextResponse.json({ error: "URL requerida" }, { status: 400 });
+    }
+    if (url.length > MAX_LARGO_URL) {
+      return NextResponse.json({ error: "El enlace es demasiado largo" }, { status: 400 });
     }
 
     const anatomy = buildAnatomy(url);

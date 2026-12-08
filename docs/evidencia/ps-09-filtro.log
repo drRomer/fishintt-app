@@ -1,0 +1,18 @@
+Filtro de direcciones — 2026-12-08T19:39:17.052Z
+  PASA  127.0.0.1                  bloqueada
+  PASA  10.1.2.3                   bloqueada
+  PASA  172.16.0.1                 bloqueada
+  PASA  192.168.1.1                bloqueada
+  PASA  169.254.169.254            bloqueada
+  PASA  100.64.0.1                 bloqueada
+  PASA  0.0.0.0                    bloqueada
+  PASA  ::1                        bloqueada
+  PASA  fe80::1                    bloqueada
+  PASA  fd00::1                    bloqueada
+  PASA  ::ffff:127.0.0.1           bloqueada
+  PASA  ::ffff:169.254.169.254     bloqueada
+  PASA  8.8.8.8                    permitida
+  PASA  1.1.1.1                    permitida
+  PASA  200.14.80.1                permitida
+  PASA  2606:4700:4700::1111       permitida
+RESUMEN: 16 de 16 direcciones bien clasificadas.

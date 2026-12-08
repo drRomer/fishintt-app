@@ -1,0 +1,58 @@
+Pruebas de acceso cruzado — 2026-12-08T19:37:24.689Z
+Atacante: A1 (administrador del grupo 1). Objetivo: grupo 2.
+Control: A2, dueña del grupo 2, ve 2 integrantes y 1 alerta(s).
+
+PS-01  Consultar los integrantes de un grupo ajeno
+  esperado: 0 filas o rechazo
+  obtenido: 0 filas
+  estado:   PASA
+
+PS-02  Consultar las alertas de un grupo ajeno
+  esperado: 0 filas o rechazo
+  obtenido: 0 filas
+  estado:   PASA
+
+PS-03  Marcar como atendida una alerta ajena
+  esperado: la alerta sigue sin atender
+  obtenido: resolved = false
+  estado:   PASA
+
+PS-04  Retirar a un integrante de un grupo ajeno
+  esperado: rechazo; la persona permanece
+  obtenido: error «Solo el administrador de la red puede eliminar miembros»; integrante presente: true
+  estado:   PASA
+
+PS-05  Eliminar un grupo ajeno
+  esperado: el grupo sigue existiendo
+  obtenido: grupo presente: true
+  estado:   PASA
+
+PS-06  Consulta y escritura directa a las tres tablas
+  esperado: 0 filas y escritura rechazada
+  obtenido: 
+    A1/protected_networks: 0 filas
+    A1/network_members: 0 filas
+    A1/member_alerts: 0 filas
+    M1/protected_networks: 0 filas
+    M1/network_members: 0 filas
+    M1/member_alerts: 0 filas
+    S0/protected_networks: 0 filas
+    S0/network_members: 0 filas
+    S0/member_alerts: 0 filas
+    sin sesión/protected_networks: 0 filas
+    sin sesión/network_members: 0 filas
+    sin sesión/member_alerts: 0 filas
+    inserción directa como admin: error «new row violates row-level security policy for table "network_members"»
+  estado:   PASA
+
+PS-07  Unirse con un código inválido
+  esperado: rechazo
+  obtenido: error «Código inválido»
+  estado:   PASA
+
+PS-08  La persona protegida consulta sus alertas
+  esperado: solo las propias
+  obtenido: 1 alerta(s): https://estafa-g1.test
+  estado:   PASA
+
+RESUMEN: 8 de 8 pruebas pasan.

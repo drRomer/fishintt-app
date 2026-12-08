@@ -9,6 +9,7 @@
     "lint": "next lint",
     "benchmark": "node --experimental-strip-types benchmark/run.ts",
     "validar": "node --experimental-strip-types benchmark/validacion.ts",
+    "seguridad": "node scripts/seguridad/ps-acceso.mjs && node --experimental-strip-types scripts/seguridad/ps-ssrf.ts && node --experimental-strip-types scripts/seguridad/ps-envenenamiento.ts",
     "verificar-keys": "node scripts/verificar-keys.mjs"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",

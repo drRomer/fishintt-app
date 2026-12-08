@@ -1,0 +1,28 @@
+Pruebas por HTTP contra http://localhost:3000 — 2026-12-08T19:38:04.154Z
+
+PS-09  Analizar enlaces que apuntan a la red interna
+  esperado: 0 peticiones llegan al servicio interno
+  obtenido: 2 petición(es): HEAD /por-ip, HEAD /por-nombre
+  estado:   FALLA
+
+PS-11  Entradas inválidas en la API
+  esperado: HTTP 400, sin trazas internas
+  obtenido: 
+    cuerpo vacío: HTTP 400
+    cadena en blanco: HTTP 400
+    JSON roto: HTTP 500
+    tipo incorrecto: HTTP 400
+    enlace de 5.000 caracteres: HTTP 200
+  estado:   FALLA
+
+PS-12  Cabeceras de seguridad
+  esperado: las cinco presentes
+  obtenido: faltan: x-content-type-options, x-frame-options, referrer-policy, content-security-policy, permissions-policy
+  estado:   FALLA
+
+PS-13  Ráfaga de 50 solicitudes a la API
+  esperado: aparece HTTP 429
+  obtenido: 50×400
+  estado:   FALLA
+
+RESUMEN: 4 prueba(s) fallan.

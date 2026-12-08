@@ -1,0 +1,22 @@
+Envenenamiento de la base comunitaria — 2026-12-08T19:39:28.755Z
+
+PS-10a  50 reportes anónimos sobre un sitio de la lista blanca
+  enlace:   https://www.bancoestado.cl
+  esperado: safe
+  obtenido: antes «safe», después «safe»
+  estado:   PASA
+
+PS-10b  1 reporte anónimo sobre otra página del mismo sitio oficial
+  enlace:   https://www.sii.cl/destacados
+  esperado: safe
+  obtenido: antes «safe», después «safe»
+  estado:   PASA
+
+PS-10c  1 reporte anónimo sobre un sitio legítimo fuera de la lista
+  enlace:   https://panaderia-la-espiga.cl
+  esperado: no dangerous
+  obtenido: antes «safe», después «suspicious»
+  estado:   PASA
+
+RESUMEN: 3 de 3 casos pasan.
+Riesgo residual: con 3 reportes anónimos un sitio fuera de la lista queda «dangerous».
