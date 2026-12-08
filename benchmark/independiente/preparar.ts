@@ -40,7 +40,8 @@ umayor.cl uchile.cl uc.cl usach.cl udec.cl uach.cl utem.cl udp.cl uai.cl unab.cl
 clinicaalemana.cl clinicalascondes.cl redsalud.cl achs.cl mutual.cl cruzverde.cl salcobrand.cl farmaciasahumada.cl integramedica.cl incancer.cl
 aguasandinas.cl cge.cl metrogas.cl wom.cl gtd.cl esval.cl essbio.cl sodimac.cl lider.cl jumbo.cl pcfactory.cl abc.cl hites.com lapolar.cl easy.cl
 turbus.cl pullmanbus.cl efe.cl metro.cl starken.cl blue.cl biobiochile.cl cooperativa.cl emol.com latercera.com tvn.cl bcn.cl junaeb.cl junji.gob.cl
-senama.gob.cl sernac.cl coopeuch.cl afpcapital.cl cuprum.cl consorcio.cl bice.cl`.split(/\s+/);
+senama.gob.cl sernac.cl coopeuch.cl afpcapital.cl cuprum.cl consorcio.cl bice.cl
+uandes.cl uss.cl ucentral.cl ucsc.cl ucn.cl pucv.cl ubiobio.cl clinicadavila.cl clinicasantamaria.cl saesa.cl frontel.cl copec.cl skyairline.com rancagua.cl talca.cl valdivia.cl`.split(/\s+/);
 const rutas = ["", "/contacto", "", "/servicios", "", "/noticias", "", "/admision", "", "/pagos-en-linea"];
 
 const legitimos: string[] = [];
