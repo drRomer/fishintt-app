@@ -190,7 +190,7 @@ def main():
         ["Tabla 48, control A4", "Quitar «códigos largos, con expiración y límite de intentos»: son de 6 caracteres y no expiran"],
         ["Riesgo RP03", "Mitigación como A1; declarar el riesgo residual de reportes anónimos"],
         ["Riesgo RP05", "Cambiar «limita redirecciones y tiempo» por «valida la dirección IP en cada salto». Probado en PS-09"],
-        ["RY02", "No reutilizarlo para el CRD: RY02 es «no ejecutar la validación con usuarios». El CRD alterable va como riesgo de producto RP11"],
+        ["RY02", "No reutilizarlo para el CRD: RY02 es «no ejecutar la validación con usuarios». El CRD alterable va como riesgo de producto RP12 (RP11 ya está usado)"],
         ["12.1 y cap. 8", "«15 funciones almacenadas, 13 con privilegios de definidor»"],
         ["9.4", "Reemplazar «su ejecución se declara en 9.3.4» por «se ejecutaron; detectaron cinco fallos, corregidos salvo la integridad del CRD»"],
         ["RF / 4.2.1", "Los análisis no se guardan, pero reports guarda usuario y enlace, y member_alerts guarda integrante y enlace"],
