@@ -1,0 +1,29 @@
+casos: 100 | con error: 0
+
+SISTEMA DESPLEGADO: VP 50  FN 0  FP 0  VN 50
+  Exhaustividad            100.0 %  (50/50)  IC95 [92.9 – 100.0]
+  Tasa de falsos positivos   0.0 %  (0/50)  IC95 [0.0 – 7.1]
+  Precisión                100.0 %  (50/50)  IC95 [92.9 – 100.0]
+  Especificidad            100.0 %  (50/50)  IC95 [92.9 – 100.0]
+  Exactitud                100.0 %  (100/100)  IC95 [96.3 – 100.0]
+  F1                       100.0 %
+
+SOLO REGLAS LOCALES (sin red): VP 35  FN 15  FP 0  VN 50
+  Exhaustividad             70.0 %  (35/50)  IC95 [56.2 – 80.9]
+  Tasa de falsos positivos   0.0 %  (0/50)  IC95 [0.0 – 7.1]
+  Precisión                100.0 %  (35/35)  IC95 [90.1 – 100.0]
+  Especificidad            100.0 %  (50/50)  IC95 [92.9 – 100.0]
+  Exactitud                 85.0 %  (85/100)  IC95 [76.7 – 90.7]
+  F1                        82.4 %
+
+fraudes por veredicto: {'dangerous': 50}
+  señal «VirusTotal»: 50 fraudes, 0 legítimos
+  señal «Safe Browsing»: 3 fraudes, 0 legítimos
+  señal «no existe»: 1 fraudes, 0 legítimos
+  señal «antigüedad»: 2 fraudes, 0 legítimos
+  señal «comunidad»: 0 fraudes, 0 legítimos
+  señal «alojamiento gratuito»: 34 fraudes, 0 legítimos
+fraudes cuyo dominio no resolvía: 1
+
+FALSOS NEGATIVOS:
+FALSOS POSITIVOS:
