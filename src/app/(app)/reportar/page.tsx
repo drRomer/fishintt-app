@@ -5,6 +5,7 @@ import { ArrowLeft, Flag, Link as LinkIcon, CheckCircle2, ShieldAlert } from "lu
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
+import { isLoggedIn } from "@/lib/session";
 import { buildSignature, analyzeLocally, type AnalysisResult } from "@/lib/analysis";
 
 interface Report {
@@ -21,6 +22,14 @@ function ReportarContent() {
   const [description, setDescription] = useState("");
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  // Qué pasó con el reporte en la base comunitaria. Solo cuentan los reportes
+  // de cuentas: sin esa regla, una sola persona marcaba en rojo un sitio
+  // legítimo repitiendo el reporte (revisión del profesor, dic-2026).
+  const [comunidad, setComunidad] = useState<"registrado" | "sin-cuenta" | "no-disponible">("no-disponible");
+  // La sesión vive en sessionStorage: se lee después de montar para que el
+  // HTML del servidor y el del cliente coincidan.
+  const [logueado, setLogueado] = useState(false);
+  useEffect(() => setLogueado(isLoggedIn()), []);
   const [activeTab, setActiveTab] = useState<"formulario" | "historial">("formulario");
   const [reports, setReports] = useState<Report[]>([]);
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
@@ -68,12 +77,16 @@ function ReportarContent() {
     setReports(updated);
 
     const supabase = getSupabase();
-    if (supabase) {
+    if (supabase && !isLoggedIn()) {
+      // Sin cuenta el reporte queda en el historial de este dispositivo, pero
+      // no entra a la base comunitaria (la función lo rechaza igual).
+      setComunidad("sin-cuenta");
+    } else if (supabase) {
       try {
         await supabase.from("reports").insert({ url, type, description });
-        // Dar "peso" al reporte: registrar su firma en la base comunitaria, para
-        // que el analizador marque como sospechosos los enlaces similares.
-        await supabase.rpc("register_threat", {
+        // Dar "peso" al reporte: registrar su firma en la base comunitaria. Cada
+        // cuenta cuenta una vez por enlace; el dominio lo deduce la base.
+        const { error } = await supabase.rpc("register_threat", {
           p_url: url,
           p_normalized: result.anatomy.normalizedUrl,
           p_host: result.anatomy.host,
@@ -82,8 +95,9 @@ function ReportarContent() {
           p_score: result.score,
           p_anatomy: result.anatomy,
         });
+        setComunidad(error ? "no-disponible" : "registrado");
       } catch (e) {
-        console.warn("Supabase no configurado o RLS, modo demo activo");
+        setComunidad("no-disponible");
       }
     }
 
@@ -99,7 +113,19 @@ function ReportarContent() {
         </div>
         <h2 className="text-2xl font-bold text-navy-700 mb-2">Reporte enviado</h2>
         <p className="text-navy-500 max-w-xs mb-6">
-          Gracias por proteger a la comunidad. Tu reporte ya alimenta la base de datos: alertaremos a quien analice enlaces similares.
+          {comunidad === "registrado" &&
+            "Gracias. Tu reporte quedó en la base comunitaria: quien analice este enlace o uno similar verá el aviso. Cada cuenta cuenta una vez, y hacen falta tres cuentas distintas para marcarlo como peligroso."}
+          {comunidad === "sin-cuenta" && (
+            <>
+              Lo guardamos en tu historial. Para que cuente para la comunidad,{" "}
+              <Link href="/login" className="font-semibold text-navy-700 underline">
+                inicia sesión
+              </Link>
+              : así evitamos que una sola persona pueda marcar como peligroso un sitio legítimo.
+            </>
+          )}
+          {comunidad === "no-disponible" &&
+            "Lo guardamos en tu historial. No pudimos registrarlo en la base comunitaria en este momento."}
         </p>
 
         {analysis && (
@@ -195,6 +221,7 @@ function ReportarContent() {
           setDescription={setDescription}
           sending={sending}
           handleSubmit={handleSubmit}
+          logueado={logueado}
         />
       ) : (
         <HistorialReportes reports={reports} />
@@ -212,6 +239,7 @@ function FormularioReporte({
   setDescription,
   sending,
   handleSubmit,
+  logueado,
 }: {
   url: string;
   setUrl: (v: string) => void;
@@ -221,6 +249,8 @@ function FormularioReporte({
   setDescription: (v: string) => void;
   sending: boolean;
   handleSubmit: (e: React.FormEvent) => void;
+  /** Con cuenta el reporte entra a la base comunitaria; sin cuenta, solo al historial. */
+  logueado: boolean;
 }) {
   return (
     <form onSubmit={handleSubmit} className="px-5 py-5 space-y-4">
@@ -292,7 +322,9 @@ function FormularioReporte({
       </button>
 
       <p className="text-xs text-navy-400 text-center px-4">
-        Tus reportes ayudan a proteger a miles de usuarios en Chile
+        {logueado
+          ? "Tu reporte entra a la base comunitaria. Cada cuenta cuenta una vez por enlace."
+          : "Sin cuenta, el reporte queda solo en tu historial. Inicia sesión para que cuente para la comunidad."}
       </p>
     </form>
   );

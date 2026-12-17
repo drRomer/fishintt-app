@@ -14,6 +14,8 @@ export interface MyNetwork {
   id: string;
   name: string;
   invite_code: string | null; // solo visible para el admin
+  /** Vencimiento del código (7 días desde que se generó). Solo para el admin. */
+  invite_expires_at: string | null;
   role: "admin" | "protegido";
   admin_id: string;
   member_count: number;
@@ -36,7 +38,12 @@ export interface MemberAlert {
   network_id: string;
   member_id: string | null;
   member_name: string | null;
-  url: string;
+  /**
+   * Solo el dominio del enlace, nunca la dirección completa: la ruta y los
+   * parámetros pueden traer tokens o correos, y la alerta queda asociada a la
+   * persona. Para intervenir basta con saber qué sitio fue.
+   */
+  domain: string;
   risk_level: RiskLevel;
   resolved: boolean;
   created_at: string;
@@ -64,6 +71,14 @@ export async function createNetwork(name: string): Promise<MyNetwork | null> {
   return getMyNetwork(); // re-lee para traer rol, código y conteo
 }
 
+// La RPC devuelve un estado en vez de un error, para que el intento fallido
+// quede registrado y cuente para el límite (5 cada 15 minutos).
+const MENSAJE_UNIRSE: Record<string, string> = {
+  invalido: "Código inválido. Revisa que esté bien escrito.",
+  vencido: "Ese código venció. Pide uno nuevo a quien administra la red.",
+  bloqueado: "Demasiados intentos fallidos. Espera 15 minutos e inténtalo de nuevo.",
+};
+
 /**
  * Unirse a una red. No se pide un nombre: el que se muestra es el del perfil.
  * Se manda vacío a propósito para que la RPC caiga en profiles.name, que es la
@@ -74,14 +89,25 @@ export async function joinNetwork(
 ): Promise<{ ok: boolean; error?: string }> {
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: "Necesitas una cuenta real para unirte." };
-  const { error } = await supabase.rpc("join_protected_network", {
-    p_code: code,
+  const { data, error } = await supabase.rpc("join_protected_network", {
+    p_code: code.trim().toUpperCase(),
     p_name: "",
   });
-  if (error) {
-    const msg = error.message || "";
-    return { ok: false, error: msg.includes("lido") ? "Código inválido" : msg };
+  if (error) return { ok: false, error: error.message || "No se pudo unir." };
+  if (data !== "ok") {
+    return { ok: false, error: MENSAJE_UNIRSE[String(data)] ?? "No se pudo unir." };
   }
+  return { ok: true };
+}
+
+/** El admin genera un código nuevo; el anterior deja de servir. */
+export async function regenerateInviteCode(
+  networkId: string
+): Promise<{ ok: boolean; error?: string }> {
+  const supabase = getSupabase();
+  if (!supabase) return { ok: false, error: "No disponible en modo demo." };
+  const { error } = await supabase.rpc("regenerate_invite_code", { p_network_id: networkId });
+  if (error) return { ok: false, error: error.message || "No se pudo generar un código nuevo." };
   return { ok: true };
 }
 
@@ -102,13 +128,15 @@ export async function getAlerts(networkId: string): Promise<MemberAlert[]> {
 }
 
 // Registra una alerta cuando un protegido analiza un enlace de riesgo.
+// Recibe SOLO el dominio (anatomy.host): la dirección completa no sale del
+// dispositivo hacia la Red. La RPC lo recorta igual, por defensa en capas.
 // Best-effort: si falla o no hay red, no interrumpe el análisis.
-export async function recordAlert(url: string, risk: RiskLevel): Promise<void> {
+export async function recordAlert(dominio: string, risk: RiskLevel): Promise<void> {
   const supabase = getSupabase();
-  if (!supabase) return;
+  if (!supabase || !dominio) return;
   try {
     const name = getStoredUser()?.name ?? null;
-    await supabase.rpc("record_member_alert", { p_url: url, p_risk: risk, p_name: name });
+    await supabase.rpc("record_member_alert", { p_url: dominio, p_risk: risk, p_name: name });
   } catch {
     /* silencioso */
   }

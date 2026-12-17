@@ -162,7 +162,7 @@ export const RED_FLAGS = [
 export const FAQS = [
   {
     q: "¿Cómo reporto un enlace sospechoso?",
-    a: "Desde la pantalla principal toca 'Reportar Enlace Sospechoso' y pega la URL. El reporte entra de inmediato a la base comunitaria: no pasa por revisión humana. Desde ese momento, quien analice ese mismo enlace —o uno con la misma estructura— verá que ya fue reportado.",
+    a: "Desde la pantalla principal toca 'Reportar Enlace Sospechoso' y pega la URL. Si tienes una cuenta, el reporte entra de inmediato a la base comunitaria: no pasa por revisión humana. Desde ese momento, quien analice ese mismo enlace —o uno con la misma estructura— verá que ya fue reportado. Cada cuenta cuenta una sola vez por enlace y hacen falta tres cuentas distintas para marcarlo como peligroso; los sitios oficiales verificados no se pueden marcar. Sin cuenta, el reporte queda solo en tu historial: así nadie puede marcar como peligroso un sitio legítimo repitiendo el reporte.",
   },
   {
     q: "¿Qué hago si caí en una estafa?",

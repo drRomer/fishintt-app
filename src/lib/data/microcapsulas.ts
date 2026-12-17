@@ -135,7 +135,7 @@ export const MICROCAPSULAS: Record<IndicadorId, Microcapsula> = {
       "No lo abras y elimina el mensaje. Si te lo envió un contacto conocido, avísale: puede que le hayan robado la cuenta y la estén usando para reenviar la estafa.",
     evidencia: (r) => [
       {
-        etiqueta: "Reportes de la comunidad",
+        etiqueta: "Cuentas que lo reportaron",
         valor: String(r.community?.reportCount ?? 1),
         peligroso: true,
       },

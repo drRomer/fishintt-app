@@ -29,7 +29,7 @@ import { isLoggedIn, getStoredUser } from "@/lib/session";
 import {
   networkAvailable, getMyNetwork, createNetwork, joinNetwork,
   getMembers, getAlerts, resolveAlert, getMyAlerts,
-  leaveNetwork, removeMember, deleteNetwork,
+  leaveNetwork, removeMember, deleteNetwork, regenerateInviteCode,
   type MyNetwork, type NetworkMember, type MemberAlert,
 } from "@/lib/network";
 
@@ -56,6 +56,7 @@ export default function RedPage() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [codigoErr, setCodigoErr] = useState<string | null>(null);
 
   const [refrescando, setRefrescando] = useState(false);
   const [ultimaSync, setUltimaSync] = useState<Date | null>(null);
@@ -168,6 +169,21 @@ export default function RedPage() {
       setMembers([]);
       setAlerts([]);
       setMyAlerts([]);
+    }
+    await refresh();
+  }
+
+  // El código vence a los 7 días y el admin puede reemplazarlo cuando quiera
+  // (por ejemplo, si lo compartió de más). El anterior deja de servir.
+  async function handleNuevoCodigo() {
+    if (!net) return;
+    setBusy(true);
+    setCodigoErr(null);
+    const res = await regenerateInviteCode(net.id);
+    setBusy(false);
+    if (!res.ok) {
+      setCodigoErr(res.error ?? "No se pudo generar un código nuevo.");
+      return;
     }
     await refresh();
   }
@@ -310,15 +326,16 @@ export default function RedPage() {
                 <input
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  placeholder="Ej: A1B2C3"
-                  maxLength={6}
+                  placeholder="Ej: K7MQ2PXA"
+                  maxLength={8}
                   required
                   className="w-full px-3 py-3 bg-surface-alt border border-navy-100 rounded-xl text-navy-700 tracking-widest font-mono placeholder-navy-300 focus:outline-none focus:ring-2 focus:ring-navy-300"
                 />
                 <p className="text-[11px] text-navy-400 leading-relaxed">
-                  El administrador verá el nombre de tu perfil. Si además tienes un
-                  teléfono registrado ahí, podrá llamarte cuando detecte que estás a punto
-                  de caer en una estafa.
+                  El administrador verá el nombre de tu perfil y el sitio (no la
+                  dirección completa) de los enlaces de riesgo que analices. Si además
+                  tienes un teléfono registrado ahí, podrá llamarte cuando detecte que
+                  estás a punto de caer en una estafa.
                 </p>
                 {err && <div className="text-sm text-brand-700 bg-brand-50 rounded-lg px-3 py-2">{err}</div>}
                 <div className="flex gap-3 pt-1">
@@ -414,6 +431,14 @@ export default function RedPage() {
                   {copied ? <Check className="w-5 h-5" /> : <Copy className="w-5 h-5" />}
                 </button>
               </div>
+              <CodigoVigencia
+                vence={net.invite_expires_at}
+                busy={busy}
+                onNuevo={handleNuevoCodigo}
+              />
+              {codigoErr && (
+                <div className="text-sm text-brand-700 bg-brand-50 rounded-lg px-3 py-2 mt-2">{codigoErr}</div>
+              )}
             </div>
 
             {/* Alertas */}
@@ -652,6 +677,39 @@ function DialogoConfirmacion({
   );
 }
 
+/** Vigencia del código de invitación y botón para reemplazarlo. */
+function CodigoVigencia({
+  vence, busy, onNuevo,
+}: {
+  vence: string | null;
+  busy: boolean;
+  onNuevo: () => void;
+}) {
+  const fecha = vence ? new Date(vence) : null;
+  const vencido = fecha ? fecha.getTime() < Date.now() : false;
+  const texto = fecha
+    ? fecha.toLocaleString("es-CL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+    : null;
+  return (
+    <div className="flex items-center justify-between gap-3 mt-3">
+      <p className={`text-[11px] leading-snug ${vencido ? "text-brand-700 font-semibold" : "text-navy-400"}`}>
+        {vencido
+          ? "Este código venció. Genera uno nuevo para invitar a alguien."
+          : texto
+            ? `Sirve hasta el ${texto}. Después tendrás que generar otro.`
+            : "El código vence a los 7 días."}
+      </p>
+      <button
+        onClick={onNuevo}
+        disabled={busy}
+        className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-alt text-navy-700 text-xs font-semibold hover:bg-navy-50 disabled:opacity-50"
+      >
+        <RefreshCw className="w-3.5 h-3.5" /> Código nuevo
+      </button>
+    </div>
+  );
+}
+
 function AlertRow({
   alert, onResolve, telefono,
 }: {
@@ -677,7 +735,7 @@ function AlertRow({
               {danger ? "Peligroso" : "Sospechoso"}
             </span>
           </div>
-          <div className="text-xs text-navy-500 truncate mt-0.5" title={alert.url}>{alert.url}</div>
+          <div className="text-xs text-navy-500 truncate mt-0.5" title={alert.domain}>{alert.domain}</div>
           <div className="text-[11px] text-navy-400 mt-0.5">
             {when}
             {alert.resolved && " · resuelta"}
@@ -694,10 +752,10 @@ function AlertRow({
       <div className="mt-3 space-y-2">
         <div className="flex gap-2">
           <Link
-            href={`/analizar?url=${encodeURIComponent(alert.url)}`}
+            href={`/analizar?url=${encodeURIComponent(alert.domain)}`}
             className="flex-[2] flex items-center justify-center gap-1.5 py-2 rounded-lg bg-navy-700 text-white text-sm font-semibold hover:bg-navy-800 transition-colors"
           >
-            <Search className="w-3.5 h-3.5 flex-shrink-0" /> Analizar enlace
+            <Search className="w-3.5 h-3.5 flex-shrink-0" /> Analizar sitio
           </Link>
 
           {/*

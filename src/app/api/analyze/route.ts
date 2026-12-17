@@ -65,9 +65,13 @@ async function matchCommunity(a: UrlAnatomy): Promise<CommunityHit | null> {
     if (error || !data || data.length === 0) return null;
     const exact = data.find((r: any) => r.match_type === "exacto");
     const hit = exact || data[0];
+    // report_count son cuentas distintas. Antes un 0 se convertía en 1 con
+    // «|| 1»: hoy un 0 significa que nadie con cuenta lo reportó.
+    const cuentas = Number(hit.report_count) || 0;
+    if (cuentas < 1) return null;
     return {
       matchType: hit.match_type === "exacto" ? "exacto" : "similar",
-      reportCount: hit.report_count || 1,
+      reportCount: cuentas,
     };
   } catch {
     return null;

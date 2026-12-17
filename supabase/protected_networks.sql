@@ -16,6 +16,16 @@
 -- network_members.phone, esta la elimina: el nombre y el teléfono que se
 -- muestran salen siempre de profiles, nunca de una copia guardada acá.
 --
+-- Corrección de diciembre 2026 (revisión del profesor):
+--   * Los códigos de invitación tenían 6 caracteres hexadecimales, no vencían y
+--     admitían intentos ilimitados: se podían adivinar por fuerza bruta. Ahora
+--     tienen 8 caracteres de un alfabeto de 31 (sin 0/O ni 1/I/L), se generan
+--     con gen_random_uuid(), vencen a los 7 días y cada cuenta tiene 5 intentos
+--     fallidos cada 15 minutos. El admin puede generar uno nuevo.
+--   * Las alertas guardaban la URL completa junto a la identidad de la persona
+--     protegida. Ahora guardan solo el dominio (member_alerts.domain); las URL
+--     ya guardadas se recortan al ejecutar este archivo.
+--
 -- Nota de seguridad: todo el acceso pasa por funciones SECURITY DEFINER con
 -- chequeo interno de auth.uid(); las tablas tienen RLS activo SIN políticas de
 -- lectura directa (se evita así la recursión clásica de políticas cruzadas).
@@ -31,9 +41,22 @@ CREATE TABLE IF NOT EXISTS public.protected_networks (
   name TEXT NOT NULL,
   admin_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   invite_code TEXT NOT NULL UNIQUE,
+  invite_expires_at TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '7 days'),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_network_admin ON public.protected_networks(admin_id);
+-- Redes creadas antes de la corrección: su código vence 7 días después de
+-- ejecutar este archivo.
+ALTER TABLE public.protected_networks
+  ADD COLUMN IF NOT EXISTS invite_expires_at TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '7 days');
+
+-- Intentos fallidos de unirse, para limitar la fuerza bruta sobre los códigos.
+CREATE TABLE IF NOT EXISTS public.network_join_attempts (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_join_attempts ON public.network_join_attempts(user_id, created_at);
 
 CREATE TABLE IF NOT EXISTS public.network_members (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -59,12 +82,36 @@ CREATE TABLE IF NOT EXISTS public.member_alerts (
   network_id UUID NOT NULL REFERENCES public.protected_networks(id) ON DELETE CASCADE,
   member_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   member_name TEXT,
-  url TEXT NOT NULL,
+  domain TEXT NOT NULL,
   risk_level TEXT NOT NULL CHECK (risk_level IN ('safe', 'suspicious', 'dangerous')),
   resolved BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_alert_network ON public.member_alerts(network_id, created_at DESC);
+
+-- Helper: dominio de una dirección (minúsculas, sin esquema, credenciales,
+-- puerto ni "www."). Es el mismo de threat_signatures.sql; se repite para que
+-- este archivo funcione solo.
+CREATE OR REPLACE FUNCTION public.host_de_url(p TEXT)
+RETURNS TEXT AS $$
+  SELECT NULLIF(regexp_replace(
+           lower(substring(trim(p) FROM '^(?:[a-zA-Z][a-zA-Z0-9+.-]*://)?(?:[^/?#@]*@)?([^/?#:]+)')),
+           '^www\.', ''), '')
+$$ LANGUAGE sql IMMUTABLE;
+
+-- Versiones anteriores guardaban la URL completa en member_alerts.url. Se
+-- renombra la columna y se recorta lo ya guardado: la ruta y los parámetros
+-- pueden traer tokens o correos, y quedaban asociados a la persona.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+             WHERE table_schema = 'public' AND table_name = 'member_alerts' AND column_name = 'url') THEN
+    ALTER TABLE public.member_alerts RENAME COLUMN url TO domain;
+  END IF;
+END $$;
+UPDATE public.member_alerts
+   SET domain = COALESCE(public.host_de_url(domain), '(sin dominio)')
+ WHERE domain IS DISTINCT FROM public.host_de_url(domain);
 
 -- -----------------------------------------------------------------------------
 -- RLS activo, sin políticas de SELECT directas (acceso solo vía RPCs).
@@ -72,14 +119,35 @@ CREATE INDEX IF NOT EXISTS idx_alert_network ON public.member_alerts(network_id,
 ALTER TABLE public.protected_networks ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.network_members ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.member_alerts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.network_join_attempts ENABLE ROW LEVEL SECURITY;
 
 -- -----------------------------------------------------------------------------
--- Helper: código de invitación corto y legible (6 chars)
+-- Helper: código de invitación de 8 caracteres legibles
 -- -----------------------------------------------------------------------------
+-- 31^8 ≈ 8,5 × 10^11 combinaciones. random() no sirve para esto (no es
+-- criptográfico); gen_random_uuid() sí. Se usan solo los bytes del UUID que
+-- son completamente aleatorios (el 6 y el 8 llevan bits fijos de versión).
 CREATE OR REPLACE FUNCTION public.gen_invite_code()
 RETURNS TEXT AS $$
-  SELECT upper(substr(md5(random()::text || clock_timestamp()::text), 1, 6));
-$$ LANGUAGE sql VOLATILE;
+DECLARE
+  alfabeto CONSTANT TEXT := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  bytes BYTEA := decode(replace(gen_random_uuid()::text, '-', ''), 'hex');
+  codigo TEXT := '';
+  i INT;
+BEGIN
+  FOREACH i IN ARRAY ARRAY[0, 1, 2, 3, 4, 5, 9, 10] LOOP
+    codigo := codigo || substr(alfabeto, 1 + get_byte(bytes, i) % 31, 1);
+  END LOOP;
+  RETURN codigo;
+END;
+$$ LANGUAGE plpgsql VOLATILE;
+
+-- Los códigos de 6 caracteres de la versión anterior se reemplazan: eran
+-- adivinables. El admin ve el nuevo en su panel.
+UPDATE public.protected_networks
+   SET invite_code = public.gen_invite_code(),
+       invite_expires_at = NOW() + INTERVAL '7 days'
+ WHERE length(invite_code) < 8;
 
 -- -----------------------------------------------------------------------------
 -- RPC: crear red (el creador queda como admin y como miembro)
@@ -109,32 +177,77 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 -- -----------------------------------------------------------------------------
 -- RPC: unirse a una red con código
 -- -----------------------------------------------------------------------------
+-- Devuelve un estado en vez de lanzar un error: un error deshace la
+-- transacción completa y con ella el registro del intento fallido, que es lo
+-- que permite limitar la fuerza bruta. Estados: 'ok', 'invalido', 'vencido',
+-- 'bloqueado' (5 intentos fallidos en los últimos 15 minutos).
+DROP FUNCTION IF EXISTS public.join_protected_network(TEXT, TEXT);
 CREATE OR REPLACE FUNCTION public.join_protected_network(p_code TEXT, p_name TEXT)
-RETURNS public.protected_networks AS $$
+RETURNS TEXT AS $$
 DECLARE
   v_uid UUID := auth.uid();
   v_net public.protected_networks;
 BEGIN
   IF v_uid IS NULL THEN RAISE EXCEPTION 'No autenticado'; END IF;
+  DELETE FROM public.network_join_attempts
+    WHERE user_id = v_uid AND created_at < NOW() - INTERVAL '1 day';
+  IF (SELECT count(*) FROM public.network_join_attempts
+      WHERE user_id = v_uid AND created_at > NOW() - INTERVAL '15 minutes') >= 5 THEN
+    RETURN 'bloqueado';
+  END IF;
+
   SELECT * INTO v_net FROM public.protected_networks
     WHERE invite_code = upper(trim(p_code));
-  IF v_net.id IS NULL THEN RAISE EXCEPTION 'Código inválido'; END IF;
+  IF v_net.id IS NULL OR v_net.invite_expires_at < NOW() THEN
+    INSERT INTO public.network_join_attempts (user_id) VALUES (v_uid);
+    RETURN CASE WHEN v_net.id IS NULL THEN 'invalido' ELSE 'vencido' END;
+  END IF;
+
   INSERT INTO public.network_members (network_id, user_id, role, display_name)
   VALUES (v_net.id, v_uid, 'protegido',
           COALESCE(NULLIF(trim(p_name), ''),
                    (SELECT name FROM public.profiles WHERE id = v_uid), 'Protegido'))
   ON CONFLICT (network_id, user_id) DO UPDATE SET display_name = EXCLUDED.display_name;
-  RETURN v_net;
+  RETURN 'ok';
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+
+-- -----------------------------------------------------------------------------
+-- RPC: el admin genera un código nuevo (el anterior deja de servir) con 7 días
+-- de vigencia. Sirve cuando el código venció o se compartió de más.
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.regenerate_invite_code(p_network_id UUID)
+RETURNS TEXT AS $$
+DECLARE
+  v_uid UUID := auth.uid();
+  v_code TEXT;
+BEGIN
+  IF v_uid IS NULL THEN RAISE EXCEPTION 'No autenticado'; END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.protected_networks n
+                 WHERE n.id = p_network_id AND n.admin_id = v_uid) THEN
+    RAISE EXCEPTION 'Solo el administrador de la red puede cambiar el código';
+  END IF;
+  LOOP
+    v_code := public.gen_invite_code();
+    EXIT WHEN NOT EXISTS (SELECT 1 FROM public.protected_networks WHERE invite_code = v_code);
+  END LOOP;
+  UPDATE public.protected_networks
+     SET invite_code = v_code, invite_expires_at = NOW() + INTERVAL '7 days'
+   WHERE id = p_network_id;
+  RETURN v_code;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 -- -----------------------------------------------------------------------------
 -- RPC: mi red (como admin o como protegido). El código solo se revela al admin.
 -- -----------------------------------------------------------------------------
+DROP FUNCTION IF EXISTS public.get_my_network();
 CREATE OR REPLACE FUNCTION public.get_my_network()
-RETURNS TABLE (id UUID, name TEXT, invite_code TEXT, role TEXT, admin_id UUID, member_count INT) AS $$
+RETURNS TABLE (id UUID, name TEXT, invite_code TEXT, invite_expires_at TIMESTAMPTZ,
+               role TEXT, admin_id UUID, member_count INT) AS $$
   SELECT n.id, n.name,
          CASE WHEN n.admin_id = auth.uid() THEN n.invite_code ELSE NULL END,
+         CASE WHEN n.admin_id = auth.uid() THEN n.invite_expires_at ELSE NULL END,
          m.role, n.admin_id,
          (SELECT count(*)::INT FROM public.network_members mm WHERE mm.network_id = n.id)
   FROM public.network_members m
@@ -177,7 +290,7 @@ CREATE OR REPLACE FUNCTION public.get_network_alerts(p_network_id UUID)
 RETURNS SETOF public.member_alerts AS $$
   SELECT a.id, a.network_id, a.member_id,
          COALESCE(NULLIF(trim(p.name), ''), a.member_name),
-         a.url, a.risk_level, a.resolved, a.created_at
+         a.domain, a.risk_level, a.resolved, a.created_at
   FROM public.member_alerts a
   LEFT JOIN public.profiles p ON p.id = a.member_id
   WHERE a.network_id = p_network_id
@@ -190,18 +303,22 @@ $$ LANGUAGE sql SECURITY DEFINER;
 -- -----------------------------------------------------------------------------
 -- RPC: registrar alerta (un protegido reporta su análisis de riesgo). Se inserta
 -- en cada red donde el usuario es 'protegido' (el admin no se alerta a sí mismo).
+-- Se guarda SOLO el dominio: para intervenir, el admin necesita saber qué sitio
+-- fue, no la ruta ni los parámetros. El cliente ya manda solo el dominio; la
+-- función lo recorta igual, por si alguien la llama directamente.
 -- -----------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.record_member_alert(p_url TEXT, p_risk TEXT, p_name TEXT)
 RETURNS INT AS $$
 DECLARE
   v_uid UUID := auth.uid();
+  v_dominio TEXT := public.host_de_url(p_url);
   v_count INT := 0;
 BEGIN
-  IF v_uid IS NULL THEN RETURN 0; END IF;
-  INSERT INTO public.member_alerts (network_id, member_id, member_name, url, risk_level)
+  IF v_uid IS NULL OR v_dominio IS NULL THEN RETURN 0; END IF;
+  INSERT INTO public.member_alerts (network_id, member_id, member_name, domain, risk_level)
   SELECT m.network_id, v_uid,
          COALESCE(NULLIF(trim(p_name), ''), m.display_name, 'Protegido'),
-         p_url, p_risk
+         v_dominio, p_risk
   FROM public.network_members m
   WHERE m.user_id = v_uid AND m.role = 'protegido';
   GET DIAGNOSTICS v_count = ROW_COUNT;
@@ -229,7 +346,7 @@ CREATE OR REPLACE FUNCTION public.get_my_alerts()
 RETURNS SETOF public.member_alerts AS $$
   SELECT a.id, a.network_id, a.member_id,
          COALESCE(NULLIF(trim(p.name), ''), a.member_name),
-         a.url, a.risk_level, a.resolved, a.created_at
+         a.domain, a.risk_level, a.resolved, a.created_at
   FROM public.member_alerts a
   LEFT JOIN public.profiles p ON p.id = a.member_id
   WHERE a.member_id = auth.uid()
@@ -304,7 +421,10 @@ $$ LANGUAGE sql SECURITY DEFINER;
 -- Permisos
 -- -----------------------------------------------------------------------------
 GRANT EXECUTE ON FUNCTION public.create_protected_network(TEXT) TO authenticated;
+REVOKE EXECUTE ON FUNCTION public.join_protected_network(TEXT, TEXT) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.join_protected_network(TEXT, TEXT) TO authenticated;
+REVOKE EXECUTE ON FUNCTION public.regenerate_invite_code(UUID) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.regenerate_invite_code(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_my_network() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_network_members(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_network_alerts(UUID) TO authenticated;

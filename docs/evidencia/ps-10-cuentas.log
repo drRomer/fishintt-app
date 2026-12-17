@@ -1,0 +1,40 @@
+Envenenamiento de la base comunitaria — 2026-12-17T00:49:22.322Z
+
+PS-10a  50 cuentas distintas reportan un sitio de la lista oficial
+  enlace:   https://www.bancoestado.cl
+  esperado: safe
+  obtenido: antes «safe», después «safe»
+  estado:   PASA
+
+PS-10b  1 cuenta reporta otra página de un sitio oficial
+  enlace:   https://www.sii.cl/destacados
+  esperado: safe
+  obtenido: antes «safe», después «safe»
+  estado:   PASA
+
+PS-10c  1 cuenta reporta 20 veces un sitio legítimo fuera de la lista
+  enlace:   https://panaderia-la-espiga.cl
+  esperado: no dangerous (la cuenta cuenta una vez)
+  obtenido: antes «safe», después «suspicious»; reportes contados: 1
+  estado:   PASA
+
+PS-10d  10 reportes sin cuenta sobre un sitio legítimo
+  enlace:   https://ferreteria-el-perno.cl
+  esperado: rechazados; el veredicto no cambia
+  obtenido: antes «safe», después «safe»; respuesta: «permission denied for function register_threat»
+  estado:   PASA
+
+PS-10e  4 cuentas reportan su propio enlace declarando el dominio y la firma de un sitio legítimo
+  enlace:   https://libreria-el-quijote.cl
+  esperado: el sitio legítimo no cambia
+  obtenido: antes «safe», después «safe»; dominio guardado: estafa-x.test; firma: host:estafa-x.test|tld:.cl|path:vacío|brand:none
+  estado:   PASA
+
+PS-10f  Leer directamente las direcciones reportadas, sin sesión
+  esperado: 0 filas
+  obtenido: 0 filas
+  estado:   PASA
+
+RESUMEN: todos los casos pasan.
+Control: 3 cuentas distintas sobre un enlace de estafa → «dangerous».
+Riesgo residual: con 3 cuentas distintas, un sitio legítimo fuera de la lista queda «dangerous».

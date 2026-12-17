@@ -384,7 +384,11 @@ export interface CommunityHit {
   reportCount: number;
 }
 
-/** Reportes exactos necesarios para que la comunidad marque en rojo. */
+/**
+ * Cuentas distintas que deben reportar el mismo enlace para que la comunidad
+ * lo marque en rojo. reportCount ya viene contado por cuentas (cada cuenta
+ * cuenta una vez; los reportes sin cuenta no entran): ver threat_signatures.sql.
+ */
 const UMBRAL_REPORTES = 3;
 
 export function scoreUrl(a: UrlAnatomy, community?: CommunityHit | null): AnalysisResult {
@@ -467,9 +471,9 @@ export function scoreUrl(a: UrlAnatomy, community?: CommunityHit | null): Analys
     }
   }
 
-  // Influencia de la base de datos comunitaria (reportes de usuarios).
-  // Los reportes se aceptan sin cuenta, así que no pueden mandar solos: nunca
-  // pisan a la lista oficial, y hacen falta varios para marcar en rojo.
+  // Influencia de la base de datos comunitaria (reportes de cuentas).
+  // No mandan solos: nunca pisan a la lista oficial, y hacen falta tres cuentas
+  // distintas para marcar en rojo. Una cuenta repitiendo el reporte cuenta una vez.
   if (community && isOfficial) {
     reasons.push(
       "Hay reportes de usuarios sobre este sitio, pero es un dominio oficial verificado. Desconfía de cómo llegaste al enlace"
@@ -478,9 +482,9 @@ export function scoreUrl(a: UrlAnatomy, community?: CommunityHit | null): Analys
     if (community.matchType === "exacto") {
       raw = Math.min(raw, community.reportCount >= UMBRAL_REPORTES ? 12 : 55);
       reasons.unshift(
-        `⚠ Reportado por la comunidad ${community.reportCount} ${
-          community.reportCount === 1 ? "vez" : "veces"
-        } como amenaza`
+        `⚠ Reportado como amenaza por ${community.reportCount} ${
+          community.reportCount === 1 ? "cuenta" : "cuentas distintas"
+        } de la comunidad`
       );
     } else {
       raw -= 25;

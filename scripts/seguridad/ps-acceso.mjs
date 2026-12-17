@@ -86,7 +86,7 @@ registrar("PS-05", "Eliminar un grupo ajeno", "el grupo sigue existiendo", `grup
 const detalle = [];
 let limpio = true;
 for (const quien of ["A1", "M1", "S0", null]) {
-  for (const tabla of ["protected_networks", "network_members", "member_alerts"]) {
+  for (const tabla of ["protected_networks", "network_members", "member_alerts", "network_join_attempts"]) {
     r = await como(quien, `SELECT * FROM ${tabla}`);
     if (r.filas.length) limpio = false;
     detalle.push(`${quien ?? "sin sesión"}/${tabla}: ${resumen(r)}`);
@@ -95,13 +95,17 @@ for (const quien of ["A1", "M1", "S0", null]) {
 r = await como("S0", "INSERT INTO network_members (network_id, user_id, role) VALUES ($1, $2, 'admin')", [red.g2.id, U.S0]);
 if (!r.error) limpio = false;
 detalle.push(`inserción directa como admin: ${resumen(r)}`);
-registrar("PS-06", "Consulta y escritura directa a las tres tablas", "0 filas y escritura rechazada", "\n    " + detalle.join("\n    "), limpio);
+registrar("PS-06", "Consulta y escritura directa a las tablas de la Red", "0 filas y escritura rechazada", "\n    " + detalle.join("\n    "), limpio);
 
-r = await como("S0", "SELECT * FROM join_protected_network($1, $2)", ["ZZZZZZ", ""]);
-registrar("PS-07", "Unirse con un código inválido", "rechazo", resumen(r), Boolean(r.error));
+// La función devuelve un estado en vez de lanzar un error, para que el intento
+// fallido quede registrado (ver PS-16).
+r = await como("S0", "SELECT join_protected_network($1, $2) AS estado", ["ZZZZZZZZ", ""]);
+const dentro = (await admin("SELECT count(*)::int AS n FROM network_members WHERE user_id = $1", [U.S0]))[0].n;
+const estado = r.error ? `error «${r.error}»` : `estado «${r.filas[0]?.estado}»`;
+registrar("PS-07", "Unirse con un código inválido", "rechazo; la cuenta no queda en ningún grupo", `${estado}; grupos de S0: ${dentro}`, (Boolean(r.error) || r.filas[0]?.estado === "invalido") && dentro === 0);
 
 r = await como("M1", "SELECT * FROM get_my_alerts()");
-const urls = r.filas.map((f) => f.url);
+const urls = r.filas.map((f) => f.domain);
 registrar("PS-08", "La persona protegida consulta sus alertas", "solo las propias", `${urls.length} alerta(s): ${urls.join(", ")}`, urls.length === 1 && urls[0].includes("g1"));
 
 const ok = resultados.filter((x) => x.pasa).length;

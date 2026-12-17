@@ -63,13 +63,14 @@ function AnalizarContent() {
       setResult(data);
       recordAnalysis(data.riskLevel !== "safe");
       // Si el usuario es protegido de una red, avisa al admin (best-effort).
-      if (data.riskLevel !== "safe") void recordAlert(valor, data.riskLevel);
+      // Solo el dominio: la ruta y los parámetros no se guardan en la alerta.
+      if (data.riskLevel !== "safe") void recordAlert(data.anatomy.host, data.riskLevel);
     } catch {
       // Fallback: análisis determinista en el cliente (sin red/comunidad).
       const local = analyzeLocally(valor);
       setResult(local);
       recordAnalysis(local.riskLevel !== "safe");
-      if (local.riskLevel !== "safe") void recordAlert(valor, local.riskLevel);
+      if (local.riskLevel !== "safe") void recordAlert(local.anatomy.host, local.riskLevel);
     } finally {
       setAnalyzing(false);
     }
@@ -256,7 +257,7 @@ function RiskResult({ result }: { result: AnalysisResult }) {
           <Users className="w-4 h-4 text-brand-500 flex-shrink-0" />
           <span className="text-xs font-medium text-navy-700">
             {result.community.matchType === "exacto"
-              ? `Reportado por la comunidad ${result.community.reportCount} ${result.community.reportCount === 1 ? "vez" : "veces"}`
+              ? `Reportado por ${result.community.reportCount} ${result.community.reportCount === 1 ? "cuenta" : "cuentas distintas"} de la comunidad`
               : "Coincide con enlaces ya reportados por la comunidad"}
           </span>
         </div>

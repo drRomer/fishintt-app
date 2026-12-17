@@ -1,0 +1,38 @@
+Códigos de invitación y alertas de la Red — 2026-12-17T00:49:19.854Z
+
+PS-16a  Formato y unicidad de 2.000 códigos generados
+  esperado: 8 caracteres del alfabeto sin 0/O/1/I/L; sin repetidos
+  obtenido: formato correcto: true; distintos: 2000 de 2000; ejemplo: KH8N5DEG; código de la red: U5RE4QE4
+  estado:   PASA
+
+PS-16b  Unirse con un código vencido
+  esperado: «vencido»; la cuenta no entra
+  obtenido: vigencia al crear: "7 days"; estado «vencido»; grupos de X2: 0
+  estado:   PASA
+
+PS-16c  Seis intentos seguidos; el sexto con el código correcto
+  esperado: los 5 primeros «invalido»; el 6.º «bloqueado» aunque el código sea correcto
+  obtenido: invalido, invalido, invalido, invalido, invalido; 6.º: «bloqueado»; grupos de X1: 0
+  estado:   PASA
+
+PS-16d  Control: pasados 15 minutos, la misma cuenta con el código correcto
+  esperado: «ok»; el bloqueo es temporal
+  obtenido: estado «ok»; grupos de X1: 1
+  estado:   PASA
+
+PS-16e  Cambiar el código: una cuenta que no es admin, y luego el admin
+  esperado: la cuenta ajena es rechazada; con el código nuevo el anterior deja de servir
+  obtenido: no admin: error «Solo el administrador de la red puede cambiar el código»; código viejo «invalido»; código nuevo 5269PBM4 «ok»
+  estado:   PASA
+
+PS-17a  Una alerta con credenciales, token y correo en la dirección
+  esperado: se guarda y se muestra solo el dominio
+  obtenido: guardado: «estafa-banco.test»; el admin recibe: id, network_id, member_id, member_name, domain, risk_level, resolved, created_at → «estafa-banco.test»
+  estado:   PASA
+
+PS-17b  Re-ejecutar el SQL sobre alertas guardadas con la dirección completa
+  esperado: quedan solo dominios
+  obtenido: estafa-banco.test, sitio-viejo.test
+  estado:   PASA
+
+RESUMEN: 7 de 7 pruebas pasan.
