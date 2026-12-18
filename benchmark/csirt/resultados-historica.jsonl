@@ -1,0 +1,1101 @@
+{"n":1,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":2,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":3,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":4,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":5,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":6,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":7,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.buzz)","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":8,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":9,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":10,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":11,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":12,"local":"suspicious","razones":["Alojado en vercel.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":13,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":14,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":15,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":16,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":17,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":18,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":19,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":20,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":21,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":22,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":23,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":24,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":25,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":26,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":27,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":28,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":29,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":30,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":31,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":32,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":33,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":34,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.sbs)"]}
+{"n":35,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":36,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":37,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.buzz)"]}
+{"n":38,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":39,"local":"suspicious","razones":["Alojado en glitch.me, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":40,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":41,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":42,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":43,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":44,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":45,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":46,"local":"safe","razones":["Sin señales de riesgo detectadas","Está en weebly.com, donde cualquiera puede crear un sitio gratis: no podemos confirmar quién está detrás"]}
+{"n":47,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":48,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":49,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":50,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":51,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":52,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":53,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":54,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":55,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":56,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":57,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.ml)"]}
+{"n":58,"local":"dangerous","razones":["Imita el nombre de Banco de Chile sin ser su dominio oficial","La dirección nombra a Banco de Chile en la ruta, pero el dominio (bancochile-cl-login-web-brancochile.chile-persona.cfd) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":59,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":60,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":61,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":62,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":63,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":64,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":65,"local":"dangerous","razones":["Enlace acortado (t.co) — oculta el destino real","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":66,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":67,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":68,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":69,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":70,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":71,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":72,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":73,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":74,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":75,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":76,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":77,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":78,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":79,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":80,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":81,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Apunta a una dirección IP en vez de un dominio: los servicios legítimos nunca lo hacen"]}
+{"n":82,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":83,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":84,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":85,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":86,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":87,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":88,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":89,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":90,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":91,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":92,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":93,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":94,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":95,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Apunta a una dirección IP en vez de un dominio: los servicios legítimos nunca lo hacen"]}
+{"n":96,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":97,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":98,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":99,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":100,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":101,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":102,"local":"suspicious","razones":["La dirección nombra a Falabella en la ruta, pero el dominio (dumepadel.pt) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":103,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.online)","Múltiples subdominios sospechosos","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":104,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":105,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":106,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.ml)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":107,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":108,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":109,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":110,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":111,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":112,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":113,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":114,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":115,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":116,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":117,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":118,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":119,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":120,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":121,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":122,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":123,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":124,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":125,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":126,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":127,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Apunta a una dirección IP en vez de un dominio: los servicios legítimos nunca lo hacen"]}
+{"n":128,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":129,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":130,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":131,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":132,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":133,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.click)"]}
+{"n":134,"local":"suspicious","razones":["El dominio usa caracteres de otro alfabeto para parecerse a uno real (homóglifos)"]}
+{"n":135,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":136,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":137,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":138,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.online)","Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":139,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":140,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":141,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":142,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":143,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":144,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":145,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":146,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.click)"]}
+{"n":147,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.sbs)","Imita el nombre de Banco de Chile sin ser su dominio oficial","La dirección nombra a Banco de Chile en la ruta, pero el dominio (bancochile-cl-login-web-bancochile-chile-cl.pportal-cl.sbs) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":148,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":149,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.xyz)"]}
+{"n":150,"local":"dangerous","razones":["Enlace acortado (is.gd) — oculta el destino real","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":151,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":152,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":153,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":154,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":155,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":156,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":157,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":158,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":159,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":160,"local":"suspicious","razones":["Alojado en r2.dev, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":161,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":162,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":163,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Apunta a una dirección IP en vez de un dominio: los servicios legítimos nunca lo hacen"]}
+{"n":164,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":165,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":166,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":167,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":168,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":169,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":170,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":171,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":172,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":173,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":174,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":175,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":176,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":177,"local":"suspicious","razones":["Imita el nombre de SII / Tesorería sin ser su dominio oficial"]}
+{"n":178,"local":"safe","razones":["Dominio oficial verificado"]}
+{"n":179,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":180,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.cyou)"]}
+{"n":181,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":182,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":183,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":184,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":185,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":186,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":187,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":188,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":189,"local":"suspicious","razones":["Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":190,"local":"suspicious","razones":["Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":191,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":192,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":193,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":194,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":195,"local":"safe","razones":["Parámetros de URL aleatorios/inusuales"]}
+{"n":196,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":197,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":198,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":199,"local":"safe","razones":["Dominio oficial verificado"]}
+{"n":200,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":201,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":202,"local":"safe","razones":["Parámetros de URL aleatorios/inusuales"]}
+{"n":203,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":204,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Imita tipográficamente al dominio oficial bancochile.cl (cambia o quita letras)"]}
+{"n":205,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":206,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":207,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":208,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":209,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":210,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","La dirección nombra a Santander en la ruta, pero el dominio (wordpress.zuliatec.com.ve) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":211,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":212,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":213,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":214,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.ga)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":215,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":216,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":217,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":218,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":219,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":220,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":221,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":222,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":223,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":224,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":225,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Apunta a una dirección IP en vez de un dominio: los servicios legítimos nunca lo hacen"]}
+{"n":226,"local":"dangerous","razones":["Imita el nombre de Chilexpress sin ser su dominio oficial","Imita tipográficamente al dominio oficial chilexpress.cl (cambia o quita letras)"]}
+{"n":227,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Múltiples subdominios sospechosos"]}
+{"n":228,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":229,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":230,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":231,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":232,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":233,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":234,"local":"suspicious","razones":["Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":235,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":236,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.cyou)","Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":237,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":238,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":239,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":240,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":241,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":242,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":243,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":244,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":245,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":246,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":247,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":248,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":249,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":250,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":251,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial"]}
+{"n":252,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":253,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":254,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":255,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":256,"local":"dangerous","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial","Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":257,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":258,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":259,"local":"suspicious","razones":["Múltiples subdominios sospechosos","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":260,"local":"suspicious","razones":["Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":261,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":262,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":263,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":264,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":265,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":266,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":267,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.xyz)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":268,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":269,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":270,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":271,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":272,"local":"suspicious","razones":["Alojado en pages.dev, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":273,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":274,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":275,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":276,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":277,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":278,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.cf)"]}
+{"n":279,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":280,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":281,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":282,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":283,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":284,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":285,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.click)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":286,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":287,"local":"suspicious","razones":["Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":288,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":289,"local":"dangerous","razones":["Enlace acortado (s.id) — oculta el destino real","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":290,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":291,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.xyz)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":292,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":293,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":294,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":295,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":296,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":297,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":298,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":299,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":300,"local":"dangerous","razones":["Imita el nombre de Falabella sin ser su dominio oficial","Alojado en firebaseapp.com, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":301,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":302,"local":"suspicious","razones":["Alojado en r2.dev, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":303,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":304,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":305,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":306,"local":"safe","razones":["Sin señales de riesgo detectadas","Está en weebly.com, donde cualquiera puede crear un sitio gratis: no podemos confirmar quién está detrás"]}
+{"n":307,"local":"suspicious","razones":["Alojado en firebaseapp.com, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":308,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":309,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":310,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.xyz)","Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":311,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":312,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":313,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":314,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.ga)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":315,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":316,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":317,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":318,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":319,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":320,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Sitio sin HTTPS (conexión no cifrada)","Imita tipográficamente al dominio oficial correos.cl (cambia o quita letras)"]}
+{"n":321,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":322,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":323,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":324,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":325,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":326,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":327,"local":"suspicious","razones":["La dirección nombra a Santander en la ruta, pero el dominio (nationaltreasures.co.nz) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":328,"local":"suspicious","razones":["Alojado en firebaseapp.com, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":329,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":330,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":331,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":332,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":333,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":334,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":335,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":336,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":337,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":338,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":339,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":340,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":341,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":342,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":343,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":344,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":345,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":346,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":347,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":348,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":349,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":350,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":351,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":352,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":353,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":354,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":355,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":356,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":357,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.site)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":358,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":359,"local":"safe","razones":["Sin señales de riesgo detectadas","Está en weebly.com, donde cualquiera puede crear un sitio gratis: no podemos confirmar quién está detrás"]}
+{"n":360,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":361,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":362,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":363,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":364,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":365,"local":"dangerous","razones":["Enlace acortado (cutt.ly) — oculta el destino real","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":366,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":367,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":368,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.cyou)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":369,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":370,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":371,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":372,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":373,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":374,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":375,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":376,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":377,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":378,"local":"suspicious","razones":["Imita tipográficamente al dominio oficial bancoestado.cl (cambia o quita letras)"]}
+{"n":379,"local":"suspicious","razones":["La dirección nombra a Falabella en la ruta, pero el dominio (sempel.com.br) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":380,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.sbs)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":381,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":382,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":383,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":384,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":385,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":386,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":387,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":388,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":389,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":390,"local":"suspicious","razones":["Imita tipográficamente al dominio oficial correos.cl (cambia o quita letras)"]}
+{"n":391,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":392,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":393,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.cf)"]}
+{"n":394,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":395,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":396,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":397,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":398,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":399,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":400,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.buzz)"]}
+{"n":401,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":402,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":403,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":404,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":405,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":406,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.sbs)"]}
+{"n":407,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":408,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.click)"]}
+{"n":409,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":410,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":411,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":412,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":413,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.xyz)"]}
+{"n":414,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":415,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":416,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":417,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":418,"local":"suspicious","razones":["Múltiples subdominios sospechosos","La dirección nombra a Banco de Chile en la ruta, pero el dominio (banco.ltau.cl.aquaragnarok.com) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":419,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":420,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":421,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial"]}
+{"n":422,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":423,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":424,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":425,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":426,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)","Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":427,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Múltiples subdominios sospechosos","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":428,"local":"suspicious","razones":["Alojado en firebaseapp.com, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":429,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":430,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":431,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":432,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":433,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":434,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":435,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":436,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":437,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":438,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":439,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.buzz)"]}
+{"n":440,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","La dirección nombra a Santander en la ruta, pero el dominio (amazon1234.com) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":441,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":442,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":443,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":444,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":445,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":446,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":447,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":448,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial","Imita tipográficamente al dominio oficial chilexpress.cl (cambia o quita letras)"]}
+{"n":449,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":450,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.xyz)","Múltiples subdominios sospechosos","Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":451,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":452,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":453,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":454,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":455,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":456,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":457,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":458,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":459,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":460,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":461,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":462,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":463,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":464,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":465,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":466,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":467,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.click)"]}
+{"n":468,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":469,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":470,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":471,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":472,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Apunta a una dirección IP en vez de un dominio: los servicios legítimos nunca lo hacen"]}
+{"n":473,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":474,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":475,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":476,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":477,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":478,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":479,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.tk)"]}
+{"n":480,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":481,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":482,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":483,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":484,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.cf)","Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":485,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":486,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":487,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":488,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":489,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":490,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":491,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":492,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":493,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":494,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":495,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":496,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":497,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":498,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":499,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":500,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.online)","Sitio sin HTTPS (conexión no cifrada)","Múltiples subdominios sospechosos","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":501,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":502,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":503,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":504,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":505,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":506,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":507,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":508,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.buzz)"]}
+{"n":509,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":510,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":511,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":512,"local":"suspicious","razones":["Alojado en firebaseapp.com, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":513,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":514,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":515,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":516,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":517,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":518,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.cf)"]}
+{"n":519,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":520,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":521,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":522,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":523,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":524,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":525,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":526,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":527,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":528,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":529,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":530,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":531,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":532,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":533,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":534,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":535,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":536,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":537,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":538,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":539,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":540,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial","Imita tipográficamente al dominio oficial chilexpress.cl (cambia o quita letras)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":541,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":542,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":543,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":544,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":545,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":546,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":547,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":548,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":549,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial"]}
+{"n":550,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":551,"local":"suspicious","razones":["Alojado en pages.dev, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":552,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":553,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":554,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":555,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial","Imita tipográficamente al dominio oficial chilexpress.cl (cambia o quita letras)"]}
+{"n":556,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":557,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":558,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":559,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":560,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":561,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":562,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":563,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":564,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":565,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":566,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":567,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":568,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":569,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":570,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":571,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":572,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":573,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":574,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":575,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":576,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":577,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":578,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":579,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":580,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":581,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":582,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":583,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":584,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de SII / Tesorería sin ser su dominio oficial"]}
+{"n":585,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":586,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":587,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":588,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":589,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.xyz)","Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":590,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":591,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":592,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":593,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":594,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":595,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":596,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":597,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":598,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":599,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":600,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":601,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":602,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":603,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":604,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":605,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":606,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":607,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":608,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":609,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":610,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":611,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":612,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":613,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":614,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":615,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":616,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":617,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":618,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":619,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":620,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":621,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":622,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":623,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":624,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":625,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":626,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":627,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":628,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":629,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":630,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":631,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":632,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":633,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":634,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":635,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":636,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":637,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":638,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":639,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":640,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":641,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":642,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":643,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":644,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":645,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":646,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":647,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":648,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":649,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":650,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":651,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":652,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":653,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":654,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":655,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":656,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":657,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":658,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":659,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":660,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":661,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":662,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":663,"local":"dangerous","razones":["Imita el nombre de Banco de Chile sin ser su dominio oficial","La dirección nombra a Banco de Chile en la ruta, pero el dominio (bancochile-cl-login-web-brancochile-cl.portales-cl.cfd) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":664,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":665,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":666,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.site)","Imita el nombre de SII / Tesorería sin ser su dominio oficial"]}
+{"n":667,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":668,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":669,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":670,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":671,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":672,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":673,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":674,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":675,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":676,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":677,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":678,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.click)"]}
+{"n":679,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.online)","Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":680,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":681,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":682,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)","Múltiples subdominios sospechosos"]}
+{"n":683,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":684,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":685,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)","Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":686,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)","Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":687,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":688,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.buzz)","Imita el nombre de Banco de Chile sin ser su dominio oficial","La dirección nombra a Banco de Chile en la ruta, pero el dominio (web-bancochile-cl-web-bancochile-cl.logins-cll.buzz) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":689,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":690,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":691,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":692,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":693,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":694,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":695,"local":"suspicious","razones":["Múltiples subdominios sospechosos","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":696,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":697,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":698,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":699,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":700,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.ga)","Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":701,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":702,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":703,"local":"dangerous","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial","Alojado en pages.dev, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":704,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":705,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":706,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":707,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":708,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.cf)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":709,"local":"suspicious","razones":["Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":710,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":711,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":712,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":713,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":714,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":715,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.site)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":716,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":717,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":718,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":719,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":720,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":721,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":722,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":723,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":724,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":725,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":726,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":727,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.buzz)"]}
+{"n":728,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":729,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":730,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":731,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":732,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.site)","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":733,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":734,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":735,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":736,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":737,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":738,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":739,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":740,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":741,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":742,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":743,"local":"suspicious","razones":["Alojado en r2.dev, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":744,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":745,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":746,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":747,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":748,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":749,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":750,"local":"suspicious","razones":["Imita tipográficamente al dominio oficial bancoripley.cl (cambia o quita letras)"]}
+{"n":751,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":752,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":753,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":754,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":755,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":756,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":757,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":758,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":759,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":760,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.cf)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":761,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":762,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":763,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":764,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":765,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":766,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.xyz)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":767,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":768,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":769,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":770,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":771,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":772,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":773,"local":"suspicious","razones":["Múltiples subdominios sospechosos","La dirección nombra a Banco de Chile en la ruta, pero el dominio (wwv.bnnco.ltau.cl.scgfounders.com) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":774,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":775,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":776,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":777,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":778,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":779,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Múltiples subdominios sospechosos"]}
+{"n":780,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":781,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":782,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":783,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":784,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":785,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":786,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":787,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":788,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":789,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":790,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":791,"local":"suspicious","razones":["Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":792,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":793,"local":"suspicious","razones":["Múltiples subdominios sospechosos","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":794,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":795,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":796,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":797,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":798,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)","Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":799,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":800,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":801,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":802,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":803,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":804,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":805,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":806,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":807,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":808,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":809,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.ml)"]}
+{"n":810,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":811,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":812,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":813,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":814,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.ml)","Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":815,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":816,"local":"dangerous","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial","Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":817,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":818,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.cf)","Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":819,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":820,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":821,"local":"suspicious","razones":["Múltiples subdominios sospechosos","Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":822,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":823,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":824,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":825,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":826,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":827,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":828,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":829,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":830,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":831,"local":"safe","razones":["Parámetros de URL aleatorios/inusuales"]}
+{"n":832,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":833,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":834,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":835,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":836,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":837,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":838,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":839,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":840,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":841,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":842,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":843,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":844,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":845,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":846,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":847,"local":"suspicious","razones":["Múltiples subdominios sospechosos","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":848,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":849,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":850,"local":"suspicious","razones":["Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":851,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":852,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":853,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":854,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":855,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":856,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":857,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":858,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":859,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":860,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":861,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":862,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.xyz)"]}
+{"n":863,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":864,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":865,"local":"suspicious","razones":["La dirección nombra a Banco de Chile en la ruta, pero el dominio (banca-itau.verify-sitecl.com) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":866,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.xyz)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":867,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":868,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":869,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":870,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":871,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":872,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":873,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":874,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":875,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":876,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":877,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":878,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":879,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":880,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":881,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":882,"local":"dangerous","razones":["Imita el nombre de Banco de Chile sin ser su dominio oficial","La dirección nombra a Banco de Chile en la ruta, pero el dominio (web-bancochile-cl.life) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":883,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":884,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":885,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":886,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":887,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":888,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":889,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":890,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.online)","Imita el nombre de Banco de Chile sin ser su dominio oficial","La dirección nombra a Banco de Chile en la ruta, pero el dominio (login-portal-bancochile-cl-login-portal-bancochile-cl.techintersections.online) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":891,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":892,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":893,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":894,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.buzz)"]}
+{"n":895,"local":"suspicious","razones":["Alojado en firebaseapp.com, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":896,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":897,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":898,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":899,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":900,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":901,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":902,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":903,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":904,"local":"suspicious","razones":["Alojado en repl.co, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":905,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":906,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":907,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":908,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":909,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":910,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":911,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":912,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":913,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":914,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":915,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":916,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":917,"local":"safe","razones":["Parámetros de URL aleatorios/inusuales"]}
+{"n":918,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":919,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":920,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":921,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":922,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":923,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","El dominio usa caracteres de otro alfabeto para parecerse a uno real (homóglifos)"]}
+{"n":924,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":925,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":926,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":927,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":928,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":929,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":930,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":931,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":932,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":933,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":934,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":935,"local":"suspicious","razones":["Imita el nombre de Falabella sin ser su dominio oficial"]}
+{"n":936,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":937,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":938,"local":"safe","razones":["Múltiples subdominios sospechosos"]}
+{"n":939,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":940,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":941,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":942,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":943,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":944,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":945,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":946,"local":"suspicious","razones":["Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":947,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.sbs)","Imita el nombre de Banco de Chile sin ser su dominio oficial","La dirección nombra a Banco de Chile en la ruta, pero el dominio (bancochile-cl-login-brancochile-web-cl.personas.sbs) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":948,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":949,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":950,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":951,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":952,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":953,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":954,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":955,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":956,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":957,"local":"dangerous","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial","Alojado en pages.dev, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":958,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":959,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":960,"local":"suspicious","razones":["Múltiples subdominios sospechosos","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":961,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":962,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":963,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)","Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":964,"local":"safe","razones":["Dominio oficial verificado"]}
+{"n":965,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":966,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":967,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":968,"local":"suspicious","razones":["Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":969,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":970,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.buzz)"]}
+{"n":971,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":972,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":973,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":974,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.cf)"]}
+{"n":975,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita tipográficamente al dominio oficial movistar.cl (cambia o quita letras)"]}
+{"n":976,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":977,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":978,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":979,"local":"dangerous","razones":["Sitio sin HTTPS (conexión no cifrada)","Apunta a una dirección IP en vez de un dominio: los servicios legítimos nunca lo hacen"]}
+{"n":980,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":981,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita el nombre de Correos de Chile sin ser su dominio oficial"]}
+{"n":982,"local":"dangerous","razones":["Imita el nombre de Falabella sin ser su dominio oficial","Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":983,"local":"suspicious","razones":["Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":984,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":985,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":986,"local":"dangerous","razones":["Imita el nombre de Falabella sin ser su dominio oficial","Alojado en firebaseapp.com, una plataforma gratuita donde cualquiera puede publicar","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":987,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":988,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":989,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":990,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":991,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.site)"]}
+{"n":992,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":993,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":994,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":995,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.click)"]}
+{"n":996,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":997,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":998,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial"]}
+{"n":999,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1000,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1001,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1002,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1003,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1004,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1005,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1006,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1007,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1008,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1009,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1010,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1011,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1012,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1013,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1014,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1015,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":1016,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1017,"local":"suspicious","razones":["La dirección nombra a Santander en la ruta, pero el dominio (eilders.nl) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":1018,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":1019,"local":"safe","razones":["Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":1020,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1021,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":1022,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":1023,"local":"suspicious","razones":["Múltiples subdominios sospechosos","La dirección nombra a Banco de Chile en la ruta, pero el dominio (banco.itau.cl.murillovp.com.br) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":1024,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.site)","Imita el nombre de Banco de Chile sin ser su dominio oficial"]}
+{"n":1025,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1026,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1027,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1028,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":1029,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1030,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1031,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1032,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1033,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1034,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1035,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.live)","Imita el nombre de Chilexpress sin ser su dominio oficial","Imita tipográficamente al dominio oficial chilexpress.cl (cambia o quita letras)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":1036,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1037,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1038,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1039,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.top)","Imita tipográficamente al dominio oficial correos.cl (cambia o quita letras)"]}
+{"n":1040,"local":"safe","razones":["Múltiples subdominios sospechosos","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":1041,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1042,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1043,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1044,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1045,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1046,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1047,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.live)"]}
+{"n":1048,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1049,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1050,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1051,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1052,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1053,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.cf)","Sitio sin HTTPS (conexión no cifrada)","La dirección nombra a Banco de Chile en la ruta, pero el dominio (digitales-aumento-cupo.cf) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":1054,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":1055,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1056,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1057,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":1058,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1059,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1060,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.online)"]}
+{"n":1061,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.top)"]}
+{"n":1062,"local":"safe","razones":["Parámetros de URL aleatorios/inusuales"]}
+{"n":1063,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1064,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1065,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1066,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.click)","Parámetros de URL aleatorios/inusuales"]}
+{"n":1067,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1068,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1069,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1070,"local":"dangerous","razones":["TLD frecuentemente usado en phishing (.info)","Imita el nombre de Chilexpress sin ser su dominio oficial"]}
+{"n":1071,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1072,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1073,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1074,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":1075,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1076,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1077,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1078,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1079,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1080,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1081,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1082,"local":"suspicious","razones":["Sitio sin HTTPS (conexión no cifrada)","Imita el nombre de BancoEstado sin ser su dominio oficial"]}
+{"n":1083,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.info)"]}
+{"n":1084,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1085,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1086,"local":"suspicious","razones":["TLD frecuentemente usado en phishing (.buzz)"]}
+{"n":1087,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1088,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1089,"local":"dangerous","razones":["Imita el nombre de Falabella sin ser su dominio oficial","Alojado en weebly.com, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":1090,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1091,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1092,"local":"suspicious","razones":["Alojado en 000webhostapp.com, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":1093,"local":"suspicious","razones":["La dirección nombra a Falabella en la ruta, pero el dominio (wedsys.com.br) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":1094,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)","Ruta con caracteres aleatorios (típico de campañas masivas)"]}
+{"n":1095,"local":"suspicious","razones":["Alojado en web.app, una plataforma gratuita donde cualquiera puede publicar"]}
+{"n":1096,"local":"safe","razones":["Sitio sin HTTPS (conexión no cifrada)"]}
+{"n":1097,"local":"suspicious","razones":["Múltiples subdominios sospechosos","Imita el nombre de Santander sin ser su dominio oficial"]}
+{"n":1098,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1099,"local":"dangerous","razones":["Imita el nombre de Banco de Chile sin ser su dominio oficial","La dirección nombra a Banco de Chile en la ruta, pero el dominio (bancochile-cl-login-web-brancochile-cl.portales.cfd) no le pertenece: puede ser un sitio ajeno vulnerado"]}
+{"n":1100,"local":"safe","razones":["Sin señales de riesgo detectadas"]}
+{"n":1101,"local":"safe","razones":["Sin señales de riesgo detectadas"]}

@@ -1,0 +1,58 @@
+Revisión humana de reportes — 2026-12-17T06:53:28.226Z
+
+PS-18b  4 cuentas reportan un sitio, pero 3 son alias del mismo Gmail (2 buzones)
+  esperado: no entra a la cola
+  obtenido: sin caso
+  estado:   PASA
+
+PS-18c  3 buzones reportan 3 páginas distintas del mismo sitio (una con ?token=…)
+  esperado: un caso «sitio» pendiente, 3 votos, 3 enlaces, sin parámetros en lo que ve el equipo
+  obtenido: caso sitio pendiente; votos 3, enlaces 3; ejemplos ["https://tienda-ofertas-locas.cl/a","https://tienda-ofertas-locas.cl/b","https://tienda-ofertas-locas.cl/c"]
+  estado:   PASA
+
+PS-18d  3 buzones reportan 3 enlaces distintos de bit.ly; después, los 3 reportan el mismo
+  esperado: lo primero no abre caso; lo segundo abre un caso «enlace»
+  obtenido: bit.ly como sitio: sin caso; enlace repetido: caso enlace pendiente
+  estado:   PASA
+
+PS-18e  3 buzones reportan un sitio sin señales; el caso queda pendiente
+  esperado: sigue «Sin señales» con el aviso aparte, igual que sin equipo
+  obtenido: antes «safe», después «safe + aviso [revisión: pendiente]»
+  estado:   PASA
+
+PS-18f  El equipo confirma el caso anterior
+  esperado: peligroso en la página reportada y en otra página del sitio
+  obtenido: decisión: ok; reportada «dangerous + confirmado [revisión: confirmado]»; otra página «dangerous + confirmado [revisión: confirmado]»
+  estado:   PASA
+
+PS-18g  3 buzones reportan BancoEstado y el equipo lo confirma por error
+  esperado: sigue «Sitio oficial», sin aviso
+  obtenido: decisión: ok; resultado «safe»
+  estado:   PASA
+
+PS-18h  El equipo descarta un caso; los mismos 3 buzones vuelven a reportar (alias y otra página incluidos)
+  esperado: el analizador ya lo veía sospechoso: sospechoso sin votos tras descartar, y los mismos buzones no lo reabren
+  obtenido: antes «suspicious», con votos «dangerous + agrava [revisión: pendiente]», decisión ok, tras descartar «suspicious», vuelven «suspicious» / otra página «suspicious», caso descartado
+  estado:   PASA
+
+PS-18i  3 buzones distintos de los anulados reportan el sitio descartado
+  esperado: el caso vuelve a «pendiente» y la regla normal se aplica (agrava, porque el analizador ya lo marcó)
+  obtenido: caso pendiente; resultado «dangerous + agrava [revisión: pendiente]»
+  estado:   PASA
+
+PS-18j  Pasan 91 días desde que el equipo confirmó el sitio
+  esperado: vuelve a decidir el analizador (otra página: sin señales); el panel la marca vencida
+  obtenido: otra página «safe»; marcada vencida en el panel: true
+  estado:   PASA
+
+PS-18k  Lo que devuelve get_revisiones al equipo
+  esperado: ningún identificador ni correo de quien reportó
+  obtenido: ninguno
+  estado:   PASA
+
+PS-18a  Acceso de quien no es del equipo (anon y cuenta común)
+  esperado: no ve la cola, no decide, no se suma al equipo, no toca los casos ni los helpers
+  obtenido: anon get_revisiones: denegado; cuenta get_revisiones: denegado; cuenta decidir: no-autorizado; anon decidir: denegado; es_equipo: cuenta false, equipo true; cuenta lee revisiones: 0 filas; cuenta se suma al equipo: denegado; cuenta modifica revisiones: 0 filas; cuenta encolar_revision: denegado; cuenta estado_de_revision: denegado; cuenta enlaces_del_caso: denegado; el caso sigue pendiente
+  estado:   PASA
+
+RESUMEN: todos los casos pasan.

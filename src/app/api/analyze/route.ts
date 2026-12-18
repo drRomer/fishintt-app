@@ -8,9 +8,12 @@ import {
   buildAnatomy,
   buildSignature,
   scoreUrl,
+  aplicarComunidad,
+  comunidadDesdeFilas,
   normalizeUrl,
   type AnalysisResult,
   type CommunityHit,
+  type FuentesConsultadas,
   type UrlAnatomy,
 } from "@/lib/analysis";
 
@@ -53,26 +56,23 @@ async function expandUrl(start: string): Promise<string | null> {
 // -----------------------------------------------------------------------------
 // Consulta a la base de datos comunitaria
 // -----------------------------------------------------------------------------
-async function matchCommunity(a: UrlAnatomy): Promise<CommunityHit | null> {
+async function matchCommunity(a: UrlAnatomy, f: FuentesConsultadas): Promise<CommunityHit | null> {
   const supabase = serverSupabase();
-  if (!supabase) return null;
+  if (!supabase) {
+    f.comunidad = "no-configurada";
+    return null;
+  }
   try {
     const { data, error } = await supabase.rpc("match_threats", {
       p_normalized: a.normalizedUrl,
       p_signature: buildSignature(a),
       p_host: a.host,
     });
-    if (error || !data || data.length === 0) return null;
-    const exact = data.find((r: any) => r.match_type === "exacto");
-    const hit = exact || data[0];
-    // report_count son cuentas distintas. Antes un 0 se convertía en 1 con
-    // «|| 1»: hoy un 0 significa que nadie con cuenta lo reportó.
-    const cuentas = Number(hit.report_count) || 0;
-    if (cuentas < 1) return null;
-    return {
-      matchType: hit.match_type === "exacto" ? "exacto" : "similar",
-      reportCount: cuentas,
-    };
+    if (error) return null;
+    f.comunidad = "respondio";
+    // Votos vigentes, uno por buzón. La regla que decide qué hacer con ellos
+    // está en aplicarComunidad() y se aplica al final del pipeline.
+    return comunidadDesdeFilas(data);
   } catch {
     return null;
   }
@@ -116,7 +116,6 @@ Devuelve: {"scamCategory": "<categoría breve de estafa o 'ninguna'>", "brandImp
     const parsed = JSON.parse(text);
     return {
       scamCategory: parsed.scamCategory && parsed.scamCategory !== "ninguna" ? parsed.scamCategory : null,
-      brandImpersonated: parsed.brandImpersonated || a.brandImpersonated,
       aiSummary: parsed.summary || null,
     };
   } catch {
@@ -282,10 +281,36 @@ function conectarTls(host: string): Promise<CadenaTls | null> {
   });
 }
 
+// El certificado es una señal CORROBORANTE, igual que la antigüedad del dominio.
+//
+// En la evaluación prospectiva del 17-dic-2026 (benchmark/prospectiva/) esta
+// señal causó 10 de los 12 falsos positivos del motor propio y no aportó ninguna
+// de las 194 detecciones. Revisados a mano: en 6 el certificado fallaba solo en
+// el dominio sin «www.» (prochile.cl), en 1 faltaba un certificado intermedio que
+// el navegador completa solo, y los otros 3 eran sitios descuidados, no estafas.
+// Las estafas casi siempre traen un certificado válido: Let's Encrypt es gratis.
+//
+// Ahora: si el motor ya encontró otras señales, resta 40 como antes. Si es lo
+// único, queda como aviso y el color no cambia. Resta 10 (80 → 70, sigue sobre
+// el umbral de 67) solo para que otra señal débil posterior —un único motor de
+// VirusTotal— sepa que ya no está sola. Mismo criterio que applyDomainAge:
+// rawScore ≥ 80 significa que no se aplicó ninguna otra penalización.
 function applyCertChain(result: AnalysisResult, cadena: CadenaTls | null): AnalysisResult {
   if (!cadena || cadena.valido) return result;
-  const raw = Math.max(0, Math.min(100, result.rawScore - 40));
   const previas = result.reasons.filter((r) => !r.startsWith("Sin señales de riesgo"));
+  if (result.rawScore >= 80) {
+    const raw = result.rawScore - 10;
+    return {
+      ...result,
+      rawScore: raw,
+      ...clasificar(raw),
+      reasons: [
+        `Aviso: el certificado de seguridad tiene un problema (${cadena.motivo}). Es frecuente en sitios descuidados, así que por sí solo no indica fraude; si tu navegador muestra una advertencia, no ingreses datos`,
+        ...previas,
+      ],
+    };
+  }
+  const raw = Math.max(0, Math.min(100, result.rawScore - 40));
   return {
     ...result,
     rawScore: raw,
@@ -321,9 +346,12 @@ function urlParaServicioExterno(inputUrl: string, respaldo: string): string {
   return /^https?:\/\//i.test(t) ? t : "https://" + t;
 }
 
-async function checkSafeBrowsing(url: string): Promise<ThreatIntelHit | null> {
+async function checkSafeBrowsing(url: string, f: FuentesConsultadas): Promise<ThreatIntelHit | null> {
   const key = process.env.GOOGLE_SAFE_BROWSING_KEY;
-  if (!key) return null;
+  if (!key) {
+    f.safeBrowsing = "no-configurada";
+    return null;
+  }
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 4000);
@@ -351,6 +379,7 @@ async function checkSafeBrowsing(url: string): Promise<ThreatIntelHit | null> {
     ).finally(() => clearTimeout(timer));
     if (!res.ok) return null;
     const json = await res.json();
+    f.safeBrowsing = "respondio";
     const match = json?.matches?.[0];
     if (!match) return { flagged: false };
     const t = String(match.threatType || "").toLowerCase();
@@ -365,9 +394,12 @@ async function checkSafeBrowsing(url: string): Promise<ThreatIntelHit | null> {
   }
 }
 
-async function checkVirusTotal(url: string): Promise<ThreatIntelHit | null> {
+async function checkVirusTotal(url: string, f: FuentesConsultadas): Promise<ThreatIntelHit | null> {
   const key = process.env.VIRUSTOTAL_API_KEY;
-  if (!key) return null;
+  if (!key) {
+    f.virusTotal = "no-configurada";
+    return null;
+  }
   try {
     // Identificador VT v3 = base64url del enlace, sin relleno "=".
     const id = Buffer.from(url).toString("base64url").replace(/=+$/, "");
@@ -377,8 +409,15 @@ async function checkVirusTotal(url: string): Promise<ThreatIntelHit | null> {
       headers: { "x-apikey": key },
       signal: controller.signal,
     }).finally(() => clearTimeout(timer));
-    if (!res.ok) return null; // 404 = enlace no analizado previamente por VT
+    // 404 = VirusTotal respondió que no conoce el enlace: es una respuesta, no
+    // una falla. 429 (cuota agotada) y el resto sí son fallas y deben verse.
+    if (res.status === 404) {
+      f.virusTotal = "respondio";
+      return null;
+    }
+    if (!res.ok) return null;
     const json = await res.json();
+    f.virusTotal = "respondio";
     const stats = json?.data?.attributes?.last_analysis_stats ?? {};
     const malicious = stats.malicious || 0;
     const suspicious = stats.suspicious || 0;
@@ -401,9 +440,15 @@ async function checkVirusTotal(url: string): Promise<ThreatIntelHit | null> {
 // se sostiene. Ahora se consolida así:
 //
 //   - 2 o más motores "malicious"  -> autoritativo, se fuerza "peligroso".
-//   - exactamente 1 "malicious", o 2+ "suspicious" -> señal corroborante
-//     (-30), que sube el riesgo pero no condena por sí sola.
+//   - exactamente 1 "malicious", o 2+ "suspicious" -> señal corroborante:
+//     resta 30 solo si el analizador ya encontró otra señal. Si el enlace venía
+//     limpio, queda como aviso y el color no cambia (resta 10: 80 → 70).
 //   - 1 solo "suspicious" -> se ignora: es ruido.
+//
+// Hasta el 17-dic-2026 esa señal restaba 30 siempre, y 80 − 30 = 50 dejaba en
+// amarillo cualquier sitio limpio con un único motor discrepante: en la
+// evaluación prospectiva fueron 6 falsos positivos (thenorthface.cl, merrell.cl…)
+// y ninguna de las 194 estafas dependía de ella.
 //
 // Safe Browsing SÍ se mantiene autoritativo con una sola coincidencia, y la
 // diferencia es deliberada: no es una votación entre motores heterogéneos, sino
@@ -435,12 +480,23 @@ function applyThreatIntel(
     );
   } else if (mal === 1 || sos >= 2) {
     corrobora = true;
-    raw = Math.max(0, raw - 30);
-    reasons.unshift(
-      mal === 1
-        ? `VirusTotal: 1 motor${deCuantos} lo marca como malicioso. Es una sola alerta entre muchas, así que por sí sola no confirma el fraude`
-        : `VirusTotal: ${sos} motores${deCuantos} lo marcan como sospechoso`
-    );
+    // ¿Es lo único? (Si Safe Browsing ya lo condenó, da igual: va a peligroso.)
+    const sola = !autoritativo && result.rawScore >= 80;
+    if (sola) {
+      raw = Math.max(0, raw - 10);
+      reasons.unshift(
+        mal === 1
+          ? `Aviso: 1 motor de VirusTotal${deCuantos} lo marca como malicioso. Una sola alerta entre muchas suele ser un error y el analizador no encontró otras señales, así que no cambia el resultado`
+          : `Aviso: ${sos} motores de VirusTotal${deCuantos} lo marcan como sospechoso (ninguno como malicioso). Sin otras señales, no cambia el resultado`
+      );
+    } else {
+      raw = Math.max(0, raw - 30);
+      reasons.unshift(
+        mal === 1
+          ? `VirusTotal: 1 motor${deCuantos} lo marca como malicioso. Es una sola alerta entre muchas, así que por sí sola no confirma el fraude`
+          : `VirusTotal: ${sos} motores${deCuantos} lo marcan como sospechoso`
+      );
+    }
   }
 
   if (!autoritativo && !corrobora) return result;
@@ -492,14 +548,24 @@ export async function POST(req: NextRequest) {
 
     const urlExterna = urlParaServicioExterno(anatomy.inputUrl, anatomy.normalizedUrl);
 
+    // Cada consulta anota aquí si alcanzó a responder. Parte en "no-respondio"
+    // y solo una respuesta real lo cambia: un error o un tiempo agotado se ven.
+    const fuentes: FuentesConsultadas = {
+      safeBrowsing: "no-respondio",
+      virusTotal: "no-respondio",
+      comunidad: "no-respondio",
+      antiguedad: "sin-dato",
+    };
+    const analizadoEn = new Date().toISOString();
+
     // En paralelo: expansión, comunidad, IA, inteligencia externa y antigüedad.
     const [expanded, community, ai, safeBrowsing, virusTotal, domainAgeDays, cadenaTls, resuelveDns] =
       await Promise.all([
         anatomy.host ? expandUrl(anatomy.normalizedUrl) : Promise.resolve(null),
-        matchCommunity(anatomy),
+        matchCommunity(anatomy, fuentes),
         enrichWithAI(anatomy),
-        anatomy.host ? checkSafeBrowsing(urlExterna) : Promise.resolve(null),
-        anatomy.host ? checkVirusTotal(urlExterna) : Promise.resolve(null),
+        anatomy.host ? checkSafeBrowsing(urlExterna, fuentes) : Promise.resolve(null),
+        anatomy.host ? checkVirusTotal(urlExterna, fuentes) : Promise.resolve(null),
         anatomy.host ? getDomainAgeDays(anatomy.host) : Promise.resolve(null),
         anatomy.host && anatomy.hasHttps && !anatomy.isIpLiteral
           ? validarCadenaTlsConReintento(anatomy.inputUrl, anatomy.host)
@@ -510,6 +576,7 @@ export async function POST(req: NextRequest) {
       ]);
 
     anatomy.domainAgeDays = domainAgeDays;
+    if (domainAgeDays !== null) fuentes.antiguedad = "respondio";
     anatomy.certChainValid = cadenaTls ? cadenaTls.valido : null;
     anatomy.domainResolves = resuelveDns;
 
@@ -521,14 +588,18 @@ export async function POST(req: NextRequest) {
         : null;
     anatomy.lookalikeOf = lookalike ? lookalike.dominio : null;
 
-    // Combinar enriquecimiento de IA en la anatomía.
+    // Combinar enriquecimiento de IA en la anatomía. Solo texto explicativo:
+    // la IA NO toca brandImpersonated, porque esa señal resta 45 puntos y la
+    // clasificación debe ser determinista (Gemini explica, no clasifica). Antes
+    // la marca que «veía» Gemini sobrescribía la del motor antes del puntaje.
     if (ai) {
       anatomy.scamCategory = ai.scamCategory ?? anatomy.scamCategory;
-      anatomy.brandImpersonated = ai.brandImpersonated ?? anatomy.brandImpersonated;
       anatomy.aiSummary = ai.aiSummary ?? anatomy.aiSummary;
     }
 
-    let result: AnalysisResult = scoreUrl(anatomy, community);
+    // La comunidad NO entra aquí: se aplica al final, sobre el veredicto ya
+    // calculado con todas las señales técnicas (aplicarComunidad).
+    let result: AnalysisResult = scoreUrl(anatomy, null);
 
     // Si se pudo expandir, analizar también el destino real y tomar lo peor.
     if (expanded && normalizeUrl(expanded) !== anatomy.normalizedUrl) {
@@ -583,11 +654,14 @@ export async function POST(req: NextRequest) {
     // Veredicto autoritativo de Safe Browsing / VirusTotal (si hay API keys).
     result = applyThreatIntel(result, safeBrowsing, virusTotal);
 
+    // Votos de la comunidad: solo agravan lo que el analizador ya marcó.
+    result = aplicarComunidad(result, community);
+
     if (anatomy.aiSummary) {
       result.reasons.push(`IA: ${anatomy.aiSummary}`);
     }
 
-    return NextResponse.json(result, { status: 200 });
+    return NextResponse.json({ ...result, fuentes, analizadoEn }, { status: 200 });
   } catch (e) {
     console.error("analyze error", e);
     return NextResponse.json({ error: "Error al analizar el enlace" }, { status: 500 });

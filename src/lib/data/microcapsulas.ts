@@ -134,11 +134,20 @@ export const MICROCAPSULAS: Record<IndicadorId, Microcapsula> = {
     queHacer:
       "No lo abras y elimina el mensaje. Si te lo envió un contacto conocido, avísale: puede que le hayan robado la cuenta y la estén usando para reenviar la estafa.",
     evidencia: (r) => [
-      {
-        etiqueta: "Cuentas que lo reportaron",
-        valor: String(r.community?.reportCount ?? 1),
-        peligroso: true,
-      },
+      // Una confirmación del equipo vale aunque los votos ya hayan vencido.
+      ...(r.community?.efecto === "confirmado"
+        ? [{ etiqueta: "Revisión del equipo", valor: "Confirmado como estafa", peligroso: true }]
+        : []),
+      ...(r.community?.efecto !== "confirmado" || r.community.reportCount > 0
+        ? [
+            {
+              // Los votos pueden ser de otra página del mismo sitio.
+              etiqueta: r.community?.matchType === "similar" ? "Reportes sobre este sitio" : "Cuentas que lo reportaron",
+              valor: String(r.community?.reportCount ?? 1),
+              peligroso: true,
+            },
+          ]
+        : []),
     ],
     pregunta: {
       enunciado: "Si un enlace ya fue reportado por otras personas, ¿qué conviene hacer?",
@@ -267,7 +276,7 @@ export const MICROCAPSULAS: Record<IndicadorId, Microcapsula> = {
     explicacion:
       "El candado de HTTPS solo sirve si el certificado detrás es válido. Este sitio presenta un certificado vencido, autofirmado o emitido para otro dominio, lo que significa que nadie confiable respalda que el sitio sea quien dice ser.",
     queHacer:
-      "No continúes. Un sitio serio jamás deja vencer su certificado ni usa uno emitido para otro dominio.",
+      "No continúes ni ingreses datos. Un certificado con problemas no prueba por sí solo una estafa (hay sitios legítimos descuidados), pero sumado a las otras señales de este enlace es motivo suficiente para no seguir.",
     evidencia: (r) => [{ etiqueta: "Dominio", valor: r.anatomy.host, peligroso: true }],
     pregunta: {
       enunciado: "¿Qué garantiza realmente el candado de HTTPS?",
@@ -476,7 +485,10 @@ export function seleccionarMicrocapsula(r: AnalysisResult): Microcapsula | null 
   if (r.riskLevel === "safe") return null;
   const a = r.anatomy;
 
-  if (r.community?.matched) return MICROCAPSULAS.comunidad;
+  // Solo cuando la comunidad decidió el resultado (3 buzones o más sobre un
+  // enlace que el analizador ya marcó, o la confirmación del equipo). Un voto
+  // suelto no es el indicador dominante.
+  if (r.community?.efecto === "agrava" || r.community?.efecto === "confirmado") return MICROCAPSULAS.comunidad;
   if (a.domainResolves === false) return MICROCAPSULAS.noExiste;
   if (a.typosquatOf || a.lookalikeOf) return MICROCAPSULAS.typosquat;
   if (a.isPunycode) return MICROCAPSULAS.homoglifo;

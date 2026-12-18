@@ -15,9 +15,11 @@ import {
   Users,
   Microscope,
 } from "lucide-react";
-import { analyzeLocally, type AnalysisResult } from "@/lib/analysis";
+import { analyzeLocally, type AnalysisResult, type EstadoFuente } from "@/lib/analysis";
 import { recordAnalysis } from "@/lib/activity";
 import { recordAlert } from "@/lib/network";
+import { getSupabase } from "@/lib/supabase";
+import { isLoggedIn } from "@/lib/session";
 import { Microcapsula } from "@/components/Microcapsula";
 
 // Extrae el primer enlace de un texto. Al compartir desde Android, la URL suele
@@ -213,6 +215,93 @@ function AnalizarContent() {
   );
 }
 
+// Lo que dice la comunidad, separado del veredicto del analizador. Los votos
+// solo agravan un enlace que el analizador ya marcó; sobre uno sin señales se
+// muestran como aviso aparte y el color no cambia (ver aplicarComunidad). Lo
+// único que pone en rojo un sitio sin señales es la confirmación del equipo.
+function AvisoComunidad({ result }: { result: AnalysisResult }) {
+  const c = result.community;
+  // La sesión vive en sessionStorage: se lee después de montar.
+  const [logueado, setLogueado] = useState(false);
+  const [voto, setVoto] = useState<"listo" | "enviando" | "ok" | "limite" | "error">("listo");
+  useEffect(() => setLogueado(isLoggedIn()), []);
+
+  if (!c?.matched || !c.efecto || c.efecto === "ninguno") return null;
+
+  const n = c.reportCount;
+  const cuentas = `${n} ${n === 1 ? "cuenta" : "cuentas distintas"}`;
+  const exacto = c.matchType === "exacto";
+  const texto = {
+    agrava: exacto
+      ? `Reportado como estafa por ${cuentas} de la comunidad`
+      : `Otras direcciones de este sitio fueron reportadas como estafa por ${cuentas}`,
+    informa: exacto
+      ? `${cuentas} lo ${n === 1 ? "reportó" : "reportaron"} como estafa. Todavía no alcanza para cambiar el resultado.`
+      : `${cuentas} ${n === 1 ? "reportó" : "reportaron"} otra dirección de este sitio como estafa.`,
+    aviso: `${cuentas} lo reportaron como estafa, pero nuestro análisis no encontró señales técnicas. Si te llegó sin pedirlo, verifica por un canal oficial antes de ingresar datos.`,
+    confirmado: "El equipo de Fishin't revisó los reportes y confirmó que es una estafa.",
+  }[c.efecto];
+  const grave = c.efecto === "agrava" || c.efecto === "confirmado";
+  const m = c.legitimoCount ?? 0;
+
+  async function votarLegitimo() {
+    const supabase = getSupabase();
+    if (!supabase) return;
+    setVoto("enviando");
+    try {
+      const { data, error } = await supabase.rpc("votar_legitimo", {
+        p_normalized: result.anatomy.normalizedUrl,
+      });
+      setVoto(error ? "error" : data === "ok" ? "ok" : data === "limite" ? "limite" : "error");
+    } catch {
+      setVoto("error");
+    }
+  }
+
+  return (
+    <div className="bg-white/80 backdrop-blur rounded-xl p-3 mb-4">
+      <div className="flex items-start gap-2">
+        <Users
+          className={`w-4 h-4 flex-shrink-0 mt-0.5 ${grave ? "text-brand-500" : "text-warn-500"}`}
+        />
+        <div className="text-xs font-medium text-navy-700">
+          {texto}
+          {m > 0 && c.efecto !== "confirmado" && (
+            <span className="block mt-1 text-navy-500">
+              {m} {m === 1 ? "cuenta cree" : "cuentas creen"} que es legítimo.
+            </span>
+          )}
+          {c.revision === "pendiente" && (
+            <span className="block mt-1 text-navy-500">Está en la cola de revisión del equipo de Fishin&apos;t.</span>
+          )}
+        </div>
+      </div>
+      {/* Tras la confirmación del equipo, un voto ya no cambia nada: no se ofrece. */}
+      {exacto && c.efecto !== "confirmado" && logueado && getSupabase() && (
+        <div className="mt-2 pl-6 text-xs">
+          {voto === "listo" || voto === "enviando" ? (
+            <button
+              type="button"
+              onClick={votarLegitimo}
+              disabled={voto === "enviando"}
+              className="font-semibold text-navy-700 underline disabled:opacity-50"
+            >
+              {voto === "enviando" ? "Enviando…" : "Creo que es legítimo"}
+            </button>
+          ) : (
+            <span className="text-navy-500">
+              {voto === "ok" &&
+                "Registramos tu voto. Vale por 30 días y solo puede deshacer lo que agregó la comunidad, no las señales del analizador."}
+              {voto === "limite" && "Alcanzaste el máximo de 10 votos en 24 horas."}
+              {voto === "error" && "No pudimos registrar tu voto en este momento."}
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function RiskResult({ result }: { result: AnalysisResult }) {
   const a = result.anatomy;
   const config = {
@@ -252,16 +341,7 @@ function RiskResult({ result }: { result: AnalysisResult }) {
       </div>
 
       {/* Comunidad */}
-      {result.community?.matched && (
-        <div className="bg-white/80 backdrop-blur rounded-xl p-3 mb-4 flex items-center gap-2">
-          <Users className="w-4 h-4 text-brand-500 flex-shrink-0" />
-          <span className="text-xs font-medium text-navy-700">
-            {result.community.matchType === "exacto"
-              ? `Reportado por ${result.community.reportCount} ${result.community.reportCount === 1 ? "cuenta" : "cuentas distintas"} de la comunidad`
-              : "Coincide con enlaces ya reportados por la comunidad"}
-          </span>
-        </div>
-      )}
+      <AvisoComunidad result={result} />
 
       <div className="bg-white/70 backdrop-blur rounded-xl p-3 mb-4">
         <div className="text-xs font-semibold text-navy-500 uppercase tracking-wide mb-1">
@@ -309,8 +389,63 @@ function RiskResult({ result }: { result: AnalysisResult }) {
       <div className={`text-sm ${config.text} leading-relaxed border-t border-white/50 pt-4 font-medium`}>
         {result.recommendation}
       </div>
+
+      <FuentesDelAnalisis result={result} />
     </div>
   );
+}
+
+// Qué fuentes alcanzaron a responder y cuándo se hizo el análisis. Si una lista
+// externa falla o agota su cuota, el resultado sale igual, con las demás: quien
+// lo lee tiene que saber que esta vez faltó una (observación del profesor sobre
+// la «degradación silenciosa»). Y como un enlace puede cambiar después de
+// revisado, el veredicto lleva su hora.
+const NOMBRE_FUENTE: Record<"safeBrowsing" | "virusTotal" | "comunidad", string> = {
+  safeBrowsing: "Google Safe Browsing",
+  virusTotal: "VirusTotal",
+  comunidad: "reportes de la comunidad",
+};
+
+function FuentesDelAnalisis({ result }: { result: AnalysisResult }) {
+  const f = result.fuentes;
+  if (!f) {
+    return (
+      <p className="mt-3 text-xs text-navy-600 leading-relaxed">
+        Revisado solo en tu teléfono: no se pudo consultar el servidor, así que faltan las listas de
+        amenazas, la antigüedad del dominio y los reportes de la comunidad. Vuelve a analizarlo con
+        conexión.
+      </p>
+    );
+  }
+  const claves = ["safeBrowsing", "virusTotal", "comunidad"] as const;
+  const con = (e: EstadoFuente) => claves.filter((k) => f[k] === e).map((k) => NOMBRE_FUENTE[k]);
+  const respondieron = ["el analizador de Fishin't", ...con("respondio")];
+  const fallaron = con("no-respondio");
+  const fecha = result.analizadoEn ? new Date(result.analizadoEn) : null;
+  return (
+    <div className="mt-3 text-xs text-navy-600 leading-relaxed space-y-1">
+      {fecha && !isNaN(fecha.getTime()) && (
+        <p>
+          Analizado el{" "}
+          {fecha.toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" })} a
+          las {fecha.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}.
+        </p>
+      )}
+      <p>Revisado con: {listaEnPalabras(respondieron)}.</p>
+      {fallaron.length > 0 && (
+        <p className="font-semibold text-warn-900">
+          No respondió: {listaEnPalabras(fallaron)}. El resultado se calculó con las demás fuentes y
+          puede ser menos completo; vuelve a analizarlo en unos minutos.
+        </p>
+      )}
+      <p>Un enlace puede cambiar después de revisado. Si vas a abrirlo más tarde, vuelve a analizarlo.</p>
+    </div>
+  );
+}
+
+function listaEnPalabras(xs: string[]): string {
+  if (xs.length <= 1) return xs.join("");
+  return `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`;
 }
 
 function Chip({ label, danger = false }: { label: string; danger?: boolean }) {

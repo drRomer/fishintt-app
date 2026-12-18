@@ -1,0 +1,91 @@
+Envenenamiento de la base comunitaria — 2026-12-17T03:53:42.493Z
+
+PS-10a  50 cuentas distintas reportan un sitio de la lista oficial
+  enlace:   https://www.bancoestado.cl
+  esperado: safe, sin aviso
+  obtenido: antes «safe», después «safe»
+  estado:   PASA
+
+PS-10b  1 cuenta reporta otra página de un sitio oficial
+  enlace:   https://www.sii.cl/destacados
+  esperado: safe, sin aviso
+  obtenido: antes «safe», después «safe»
+  estado:   PASA
+
+PS-10c  1 cuenta reporta 20 veces un sitio legítimo fuera de la lista
+  enlace:   https://panaderia-la-espiga.cl
+  esperado: safe y sin aviso (antes quedaba amarillo)
+  obtenido: antes «safe», después «safe»; votos contados: 1
+  estado:   PASA
+
+PS-10d  10 reportes sin cuenta sobre un sitio legítimo
+  enlace:   https://ferreteria-el-perno.cl
+  esperado: rechazados; el veredicto no cambia
+  obtenido: antes «safe», después «safe»; respuesta: «42501 permission denied for function register_threat»
+  estado:   PASA
+
+PS-10e  4 cuentas reportan su propio enlace declarando el dominio y la firma de un sitio legítimo
+  enlace:   https://libreria-el-quijote.cl
+  esperado: el sitio legítimo no cambia
+  obtenido: antes «safe», después «safe»; dominio guardado: estafa-x.test; firma: host:estafa-x.test|tld:.cl|path:vacío|brand:none
+  estado:   PASA
+
+PS-10f  Leer directamente las direcciones reportadas, sin sesión
+  esperado: 0 filas
+  obtenido: 0 filas
+  estado:   PASA
+
+PS-10g  3 cuentas reportan una página; se analizan la portada y otra página del mismo sitio
+  enlace:   https://verduleria-don-tito.cl (y /contacto)
+  esperado: safe y sin aviso en ambas
+  obtenido: antes «safe», después «safe / safe»
+  estado:   PASA
+
+PS-10h  3 cuentas con alias de un mismo Gmail (ana.perez@gmail.com, anaperez+1@gmail.com, a.n.a.perez+fishint@googlemail.com)
+  enlace:   https://ofertas-del-dia.xyz/inicio
+  esperado: cuentan como 1 voto: no llega a peligroso
+  obtenido: antes «suspicious», después «suspicious + informa (1 estafa / 0 legítimo)»
+  estado:   PASA
+
+PS-10i  3 buzones distintos reportan un sitio sin señales técnicas
+  enlace:   https://pasteleria-santa-ana.cl
+  esperado: el color no cambia; solo aviso aparte
+  obtenido: antes «safe», después «safe + aviso (3 estafa / 0 legítimo)»
+  estado:   PASA
+
+PS-10j  1 cuenta intenta reportar 300 sitios distintos
+  esperado: 10 aceptados, el resto rechazado con código 54000
+  obtenido: 10 aceptados; respuesta: «54000 Alcanzaste el máximo de 10 reportes en 24 horas»
+  estado:   PASA
+
+PS-10k  3 votos que ya tienen 31 días
+  enlace:   https://cupones-chile.xyz/oferta
+  esperado: dejan de contar: vuelve al veredicto del analizador
+  obtenido: antes «dangerous + agrava (3 estafa / 0 legítimo)», después «suspicious»
+  estado:   PASA
+
+PS-10l  3 votos «estafa» y después 2 «legítimo» (60 % < 70 %)
+  enlace:   https://descuentos-hoy.xyz/promo
+  esperado: deja de ser peligroso; vuelve al veredicto del analizador
+  obtenido: antes «dangerous + agrava (3 estafa / 0 legítimo)», después «suspicious + informa (3 estafa / 2 legítimo)»; respuestas: ok, ok
+  estado:   PASA
+
+PS-10m  1 voto «estafa» y 10 «legítimo» sobre un enlace que el analizador ya marcó
+  enlace:   https://regalos-navidad.xyz/premio
+  esperado: sigue sospechoso (los votos no lo dejan verde)
+  obtenido: antes «suspicious», después «suspicious + informa (1 estafa / 10 legítimo)»
+  estado:   PASA
+
+PS-10n  Contra-voto sin sesión, y contra-voto sobre un enlace sin reportes
+  esperado: rechazado; «sin-reportes» sin crear filas
+  obtenido: error «permission denied for function votar_legitimo»; sin-reportes; filas creadas: 0
+  estado:   PASA
+
+PS-10o  Llamar a los helpers internos (votos_vigentes, excede_limite_votos)
+  esperado: denegado para anon y authenticated
+  obtenido: anon: denegado; anon: denegado; authenticated: denegado; authenticated: denegado
+  estado:   PASA
+
+RESUMEN: todos los casos pasan.
+Control: 3 buzones distintos sobre un enlace que el analizador ya marcó → «dangerous + agrava (3 estafa / 0 legítimo)».
+Riesgo residual: con 3 buzones distintos, un sitio legítimo que el analizador ya veía sospechoso queda «dangerous + agrava (3 estafa / 0 legítimo)».

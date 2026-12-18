@@ -24,8 +24,9 @@ function ReportarContent() {
   const [sending, setSending] = useState(false);
   // Qué pasó con el reporte en la base comunitaria. Solo cuentan los reportes
   // de cuentas: sin esa regla, una sola persona marcaba en rojo un sitio
-  // legítimo repitiendo el reporte (revisión del profesor, dic-2026).
-  const [comunidad, setComunidad] = useState<"registrado" | "sin-cuenta" | "no-disponible">("no-disponible");
+  // legítimo repitiendo el reporte (revisión del profesor, dic-2026). Cada
+  // cuenta puede votar a lo más 10 enlaces cada 24 horas ("limite").
+  const [comunidad, setComunidad] = useState<"registrado" | "sin-cuenta" | "limite" | "no-disponible">("no-disponible");
   // La sesión vive en sessionStorage: se lee después de montar para que el
   // HTML del servidor y el del cliente coincidan.
   const [logueado, setLogueado] = useState(false);
@@ -95,7 +96,8 @@ function ReportarContent() {
           p_score: result.score,
           p_anatomy: result.anatomy,
         });
-        setComunidad(error ? "no-disponible" : "registrado");
+        // 54000 = «límite excedido», el código que usa register_threat.
+        setComunidad(!error ? "registrado" : error.code === "54000" ? "limite" : "no-disponible");
       } catch (e) {
         setComunidad("no-disponible");
       }
@@ -114,14 +116,16 @@ function ReportarContent() {
         <h2 className="text-2xl font-bold text-navy-700 mb-2">Reporte enviado</h2>
         <p className="text-navy-500 max-w-xs mb-6">
           {comunidad === "registrado" &&
-            "Gracias. Tu reporte quedó en la base comunitaria: quien analice este enlace o uno similar verá el aviso. Cada cuenta cuenta una vez, y hacen falta tres cuentas distintas para marcarlo como peligroso."}
+            "Gracias. Tu reporte quedó en la base comunitaria y vale por 30 días. Cuando al menos tres personas distintas reportan el mismo enlace, quien lo analice verá el aviso, y si nuestro análisis ya encontró señales, se marca como peligroso. Los sitios con tres reportes o más pasan además a la cola de revisión del equipo de Fishin't; mientras nadie lo revisa, el resultado lo decide el analizador."}
+          {comunidad === "limite" &&
+            "Lo guardamos en tu historial. Alcanzaste el máximo de 10 reportes en 24 horas: este no entró a la base comunitaria."}
           {comunidad === "sin-cuenta" && (
             <>
               Lo guardamos en tu historial. Para que cuente para la comunidad,{" "}
               <Link href="/login" className="font-semibold text-navy-700 underline">
                 inicia sesión
               </Link>
-              : así evitamos que una sola persona pueda marcar como peligroso un sitio legítimo.
+              : así evitamos que una sola persona pueda marcar un sitio legítimo.
             </>
           )}
           {comunidad === "no-disponible" &&
@@ -323,7 +327,7 @@ function FormularioReporte({
 
       <p className="text-xs text-navy-400 text-center px-4">
         {logueado
-          ? "Tu reporte entra a la base comunitaria. Cada cuenta cuenta una vez por enlace."
+          ? "Tu reporte entra a la base comunitaria y vale por 30 días. Cada cuenta cuenta una vez por enlace."
           : "Sin cuenta, el reporte queda solo en tu historial. Inicia sesión para que cuente para la comunidad."}
       </p>
     </form>

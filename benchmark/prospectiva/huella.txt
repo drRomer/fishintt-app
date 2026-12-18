@@ -1,0 +1,7 @@
+427c403939a4777bfe06b5fa80c7142b4cc8ec9939c669f5f4e8004e6f477592
+2026-12-17T04:32:58.921Z
+src/app/api/analyze/route.ts
+src/lib/analysis.ts
+src/lib/server/dominio.ts
+src/lib/server/limite.ts
+src/lib/server/red-segura.ts

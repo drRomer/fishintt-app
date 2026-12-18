@@ -9,7 +9,7 @@
     "lint": "next lint",
     "benchmark": "node --experimental-strip-types benchmark/run.ts",
     "validar": "node --experimental-strip-types benchmark/validacion.ts",
-    "seguridad": "node scripts/seguridad/ps-acceso.mjs && node scripts/seguridad/ps-red.mjs && node --experimental-strip-types scripts/seguridad/ps-ssrf.ts && node --experimental-strip-types scripts/seguridad/ps-envenenamiento.ts",
+    "seguridad": "node scripts/seguridad/ps-acceso.mjs && node scripts/seguridad/ps-red.mjs && node --experimental-strip-types scripts/seguridad/ps-ssrf.ts && node --experimental-strip-types scripts/seguridad/ps-envenenamiento.ts && node --experimental-strip-types scripts/seguridad/ps-revision.ts",
     "verificar-keys": "node scripts/verificar-keys.mjs"
   },
   "dependencies": {

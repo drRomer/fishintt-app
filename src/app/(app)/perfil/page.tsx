@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   ArrowLeft, User, Mail, Phone, Camera, LogOut, Shield, Award,
-  Edit3, Save, X, Flag, BookOpen, Moon, Sun
+  Edit3, Save, X, Flag, BookOpen, Moon, Sun, ClipboardCheck, ChevronRight
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -11,6 +11,7 @@ import { getSupabase } from "@/lib/supabase";
 import { getActivity, getReportsCount, computeBadges, computeCrd, type Activity } from "@/lib/activity";
 import { computeC } from "@/lib/ejercicios";
 import { isLoggedIn } from "@/lib/session";
+import { esEquipoRevision, listarRevisiones } from "@/lib/revision";
 import { useTheme } from "@/components/ThemeProvider";
 
 interface UserProfile {
@@ -57,6 +58,9 @@ export default function PerfilPage() {
   const [reportsCount, setReportsCount] = useState(0);
   const [logged, setLogged] = useState(false);
   const [conocimiento, setConocimiento] = useState(0);
+  // Solo las cuentas del equipo ven la entrada al panel de revisión.
+  const [equipo, setEquipo] = useState(false);
+  const [pendientes, setPendientes] = useState<number | null>(null);
   const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -82,6 +86,12 @@ export default function PerfilPage() {
     setReportsCount(getReportsCount());
     setLogged(isLoggedIn());
     setConocimiento(computeC());
+    if (isLoggedIn()) {
+      void esEquipoRevision().then((si) => {
+        setEquipo(si);
+        if (si) void listarRevisiones("pendiente").then((l) => setPendientes(l ? l.length : null));
+      });
+    }
 
     // Lo de sessionStorage es solo el primer pintado. La fuente de verdad del
     // perfil es la base, así que se re-lee y se sincroniza: si no, un cambio
@@ -227,6 +237,30 @@ export default function PerfilPage() {
           </div>
         </div>
       </div>
+
+      {!editing && equipo && (
+        <div className="px-5 mt-4">
+          <Link
+            href="/revision"
+            className="flex items-center gap-3 bg-white rounded-2xl shadow-card p-4 hover:bg-surface-alt transition-colors"
+          >
+            <div className="w-10 h-10 bg-navy-50 text-navy-700 rounded-xl flex items-center justify-center flex-shrink-0">
+              <ClipboardCheck className="w-5 h-5" />
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-semibold text-navy-700">Revisión de reportes</p>
+              <p className="text-xs text-navy-500">
+                {pendientes === null
+                  ? "Cola del equipo"
+                  : pendientes === 0
+                    ? "No hay casos pendientes"
+                    : `${pendientes} ${pendientes === 1 ? "caso pendiente" : "casos pendientes"}`}
+              </p>
+            </div>
+            <ChevronRight className="w-4 h-4 text-navy-300" />
+          </Link>
+        </div>
+      )}
 
       {!editing && (
         <div className="px-5 mt-4">
