@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Flag, Link as LinkIcon, CheckCircle2, ShieldAlert } from "lucide-react";
+import { ArrowLeft, Flag, Link as LinkIcon, CheckCircle2, ShieldAlert, LifeBuoy, ChevronRight } from "lucide-react";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
@@ -78,7 +78,7 @@ function ReportarContent() {
     setReports(updated);
 
     const supabase = getSupabase();
-    if (supabase && !isLoggedIn()) {
+    if (!isLoggedIn()) {
       // Sin cuenta el reporte queda en el historial de este dispositivo, pero
       // no entra a la base comunitaria (la función lo rechaza igual).
       setComunidad("sin-cuenta");
@@ -113,24 +113,25 @@ function ReportarContent() {
         <div className="w-20 h-20 bg-safe-50 rounded-full flex items-center justify-center mb-4">
           <CheckCircle2 className="w-10 h-10 text-safe-500" />
         </div>
-        <h2 className="text-2xl font-bold text-navy-700 mb-2">Reporte enviado</h2>
+        <h2 className="text-2xl font-bold text-navy-700 mb-2">
+          {comunidad === "registrado" ? "Reporte enviado" : "Guardado en tu historial"}
+        </h2>
         <p className="text-navy-500 max-w-xs mb-6">
           {comunidad === "registrado" &&
             "Gracias. Tu reporte quedó en la base comunitaria y vale por 30 días. Cuando al menos tres personas distintas reportan el mismo enlace, quien lo analice verá el aviso, y si nuestro análisis ya encontró señales, se marca como peligroso. Los sitios con tres reportes o más pasan además a la cola de revisión del equipo de Fishin't; mientras nadie lo revisa, el resultado lo decide el analizador."}
           {comunidad === "limite" &&
             "Lo guardamos en tu historial. Alcanzaste el máximo de 10 reportes en 24 horas: este no entró a la base comunitaria."}
-          {comunidad === "sin-cuenta" && (
-            <>
-              Lo guardamos en tu historial. Para que cuente para la comunidad,{" "}
-              <Link href="/login" className="font-semibold text-navy-700 underline">
-                inicia sesión
-              </Link>
-              : así evitamos que una sola persona pueda marcar un sitio legítimo.
-            </>
-          )}
+          {comunidad === "sin-cuenta" &&
+            "Puedes verlo en la pestaña Historial."}
           {comunidad === "no-disponible" &&
             "Lo guardamos en tu historial. No pudimos registrarlo en la base comunitaria en este momento."}
         </p>
+
+        {comunidad === "sin-cuenta" && (
+          <div className="w-full max-w-xs mb-6 text-left">
+            <InvitaACuenta />
+          </div>
+        )}
 
         {analysis && (
           <div className="w-full max-w-xs bg-white rounded-2xl shadow-card p-4 mb-6 text-left">
@@ -157,7 +158,7 @@ function ReportarContent() {
                 </span>
               )}
               <span className="text-[11px] font-medium px-2 py-1 rounded-lg bg-navy-50 text-navy-600">
-                Riesgo: {analysis.riskLevel === "dangerous" ? "Peligroso" : analysis.riskLevel === "suspicious" ? "Sospechoso" : "Seguro"}
+                Riesgo: {analysis.riskLevel === "dangerous" ? "Peligroso" : analysis.riskLevel === "suspicious" ? "Sospechoso" : "Sin señales"}
               </span>
             </div>
           </div>
@@ -171,7 +172,7 @@ function ReportarContent() {
             }}
             className="w-full bg-navy-700 hover:bg-navy-800 text-white font-semibold py-3.5 rounded-2xl"
           >
-            Reportar otro enlace
+            {logueado ? "Reportar otro enlace" : "Analizar otro enlace"}
           </button>
           <Link href="/home" className="w-full text-navy-500 font-medium py-3 text-center">
             Volver al inicio
@@ -228,7 +229,7 @@ function ReportarContent() {
           logueado={logueado}
         />
       ) : (
-        <HistorialReportes reports={reports} />
+        <HistorialReportes reports={reports} logueado={logueado} />
       )}
     </div>
   );
@@ -322,19 +323,64 @@ function FormularioReporte({
         className="w-full bg-navy-700 hover:bg-navy-800 disabled:opacity-50 text-white font-semibold py-4 rounded-2xl transition-colors flex items-center justify-center gap-2"
       >
         <Flag className="w-5 h-5" />
-        {sending ? "Enviando..." : "Analizar y reportar enlace"}
+        {sending ? "Analizando..." : logueado ? "Analizar y reportar enlace" : "Analizar y guardar en mi historial"}
       </button>
 
-      <p className="text-xs text-navy-400 text-center px-4">
-        {logueado
-          ? "Tu reporte entra a la base comunitaria y vale por 30 días. Cada cuenta cuenta una vez por enlace."
-          : "Sin cuenta, el reporte queda solo en tu historial. Inicia sesión para que cuente para la comunidad."}
-      </p>
+      {logueado ? (
+        <p className="text-xs text-navy-400 text-center px-4">
+          Tu reporte entra a la base comunitaria y vale por 30 días. Cada cuenta cuenta una vez por enlace.
+        </p>
+      ) : (
+        <InvitaACuenta />
+      )}
     </form>
   );
 }
 
-function HistorialReportes({ reports }: { reports: Report[] }) {
+/**
+ * Invitado: el reporte sin cuenta queda solo en su dispositivo (desde el
+ * 16-dic-2026 solo las cuentas votan, para que una persona no pueda marcar un
+ * sitio legítimo). Se lo decimos claro y le damos las dos salidas que sí sirven
+ * a otros: crear una cuenta gratuita, o denunciar por los canales oficiales.
+ */
+function InvitaACuenta() {
+  return (
+    <div className="space-y-3">
+      <div className="bg-navy-700 text-white rounded-2xl p-5">
+        <div className="font-bold">Sin cuenta, tu reporte no llega a otros</div>
+        <p className="text-sm text-white/80 mt-1 mb-4">
+          Queda solo en tu historial, en este dispositivo. Con una cuenta gratuita entra a la
+          base comunitaria: así contamos personas distintas y nadie puede marcar solo un sitio
+          legítimo.
+        </p>
+        <Link
+          href="/register"
+          className="block bg-white text-navy-700 font-semibold py-3 px-3 rounded-xl text-center hover:bg-white/95 transition-colors"
+        >
+          Crear cuenta gratis para que tu reporte cuente
+        </Link>
+        <Link
+          href="/login"
+          className="block text-sm text-white/90 font-medium text-center mt-3 underline"
+        >
+          ¿Ya tienes cuenta? Inicia sesión
+        </Link>
+      </div>
+      <Link
+        href="/ayuda"
+        className="flex items-center gap-3 bg-white rounded-2xl shadow-card p-4 hover:bg-surface-alt transition-colors"
+      >
+        <LifeBuoy className="w-5 h-5 text-brand-500 flex-shrink-0" />
+        <span className="flex-1 text-sm font-semibold text-navy-700">
+          ¿Caíste en una estafa? Qué hacer y dónde denunciar
+        </span>
+        <ChevronRight className="w-4 h-4 text-navy-300" />
+      </Link>
+    </div>
+  );
+}
+
+function HistorialReportes({ reports, logueado }: { reports: Report[]; logueado: boolean }) {
   if (reports.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center py-12 fade-in">
@@ -342,7 +388,11 @@ function HistorialReportes({ reports }: { reports: Report[] }) {
           <Flag className="w-8 h-8 text-navy-300" />
         </div>
         <h3 className="text-lg font-semibold text-navy-700 mb-2">Sin reportes aún</h3>
-        <p className="text-sm text-navy-500">Comienza reportando enlaces sospechosos para proteger a la comunidad</p>
+        <p className="text-sm text-navy-500">
+          {logueado
+            ? "Comienza reportando enlaces sospechosos para proteger a la comunidad"
+            : "Aquí verás los enlaces que guardes. Quedan solo en este dispositivo."}
+        </p>
       </div>
     );
   }
