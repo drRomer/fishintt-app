@@ -84,7 +84,7 @@ export default function HomePage() {
           <div>
             <div className="font-semibold text-lg leading-tight">{userName}</div>
             <div className="text-xs text-white/70 flex items-center gap-1 mt-0.5">
-              <Shield className="w-3 h-3" /> Usuario Protegido
+              <Shield className="w-3 h-3" /> {logged ? "Con cuenta" : "Sin cuenta"}
             </div>
           </div>
         </div>
@@ -131,7 +131,7 @@ export default function HomePage() {
             iconColor="text-white"
             iconBg="bg-brand-500"
             title="Analizar Enlace"
-            description="Verifica si una URL es segura"
+            description="Revisa si un enlace tiene señales de estafa"
             highlight
           />
           <ActionCard

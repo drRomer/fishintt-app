@@ -295,15 +295,8 @@ export default function RegisterPage() {
                 className="mt-0.5 w-4 h-4 rounded border-navy-200 text-navy-700 focus:ring-navy-300 cursor-pointer"
               />
               <span className="text-xs text-navy-600 leading-relaxed">
-                Acepto los{" "}
-                <Link href="#" className="text-navy-700 font-semibold underline">
-                  términos de uso
-                </Link>{" "}
-                y la{" "}
-                <Link href="#" className="text-navy-700 font-semibold underline">
-                  política de privacidad
-                </Link>{" "}
-                de Fishin&apos;t.
+                Entiendo que Fishin&apos;t es un prototipo académico gratuito y que mi
+                cuenta guarda mi nombre y mi correo.
               </span>
             </label>
 

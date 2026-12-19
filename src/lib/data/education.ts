@@ -166,7 +166,7 @@ export const FAQS = [
   },
   {
     q: "¿Qué hago si caí en una estafa?",
-    a: "1) Llama de inmediato a tu banco para bloquear cuentas y tarjetas. 2) Cambia todas tus claves. 3) Hace una denuncia en PDI Cibercrimen (cibercrimen.pdichile.cl) o en una comisaría. 4) Por la Ley 20.009, el banco debe devolverte montos no autorizados hasta cierto umbral.",
+    a: "1) Llama de inmediato a tu banco para bloquear cuentas y tarjetas. 2) Cambia todas tus claves. 3) Haz una denuncia en PDI Cibercrimen (cibercrimen.pdichile.cl) o en una comisaría. 4) Por la Ley 20.009, el banco debe devolverte montos no autorizados hasta cierto umbral.",
   },
   {
     q: "¿Cómo protejo mi información personal?",

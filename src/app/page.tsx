@@ -28,7 +28,7 @@ export default function LandingPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
           <p className="text-center text-xs text-navy-400 px-2">
-            Sin registro. Analiza, aprende y reporta al instante.
+            Sin registro. Analiza enlaces y aprende a reconocer estafas.
           </p>
         </div>
       </div>
@@ -36,7 +36,7 @@ export default function LandingPage() {
       {/* Footer: cuenta opcional + educación */}
       <div className="pb-8 px-8 text-center safe-bottom space-y-3">
         <p className="text-sm text-navy-500">
-          ¿Quieres soporte y guardar tu progreso?{" "}
+          ¿Quieres usar la Red Protegida o que tus reportes cuenten?{" "}
           <Link href="/login" className="text-navy-700 font-semibold hover:underline">
             Inicia sesión
           </Link>

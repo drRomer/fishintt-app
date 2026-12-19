@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "Fishin't — Tu escudo contra el phishing",
-  description: "Protección en tiempo real contra estafas digitales y phishing en Chile. Detecta enlaces maliciosos, aprende a identificar fraudes y reporta amenazas.",
+  description: "Analiza enlaces sospechosos, aprende a reconocer estafas y reporta amenazas. Gratis y pensado para Chile.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,

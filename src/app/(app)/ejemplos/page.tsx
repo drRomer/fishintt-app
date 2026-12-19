@@ -17,7 +17,7 @@ export default function EjemplosPage() {
         </Link>
         <h1 className="text-2xl font-bold text-navy-700">Estafas más comunes</h1>
         <p className="text-sm text-navy-500 mt-1">
-          Casos reportados frecuentemente por la comunidad chilena
+          Estafas frecuentes en Chile, según alertas públicas de instituciones y bancos
         </p>
       </div>
 
@@ -71,7 +71,6 @@ export default function EjemplosPage() {
                       <span className="bg-navy-50 px-2 py-0.5 rounded-md">
                         {getCategoryLabel(scam.category)}
                       </span>
-                      <span>{scam.reportedCases} casos reportados</span>
                     </div>
                   </div>
                 </div>

@@ -242,7 +242,11 @@ export const GLOBAL_STATS = {
   totalCases: SCAMS.reduce((sum, s) => sum + s.reportedCases, 0),
   highSeverity: SCAMS.filter((s) => s.severity === "alta").length,
   // Datos reales del research
-  yearlyAttemptsChile: "37 millones",
+  // Kaspersky, Panorama de Amenazas para América Latina 2026 (sept. 2025 a
+  // sept. 2026): intentos de phishing detectados en Chile. La cifra anterior
+  // (37 millones) era la del período 2024-2025.
+  yearlyAttemptsChile: "33 millones",
+  fuenteIntentosChile: "Kaspersky, septiembre de 2025 a septiembre de 2026",
   growth2023to2024: "125%",
   rankLatam: "3°",
   yearlyCommerceAttempts: "6,4 millones",

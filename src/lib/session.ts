@@ -1,9 +1,9 @@
 // =============================================================================
 // Fishin't — Estado de sesión (cuenta opcional)
 // =============================================================================
-// La app es de "entrada libre": analizar, aprender y reportar funcionan sin
-// cuenta. La cuenta es OPCIONAL y solo se exige para funciones ligadas a la
-// identidad (soporte humano/telefónico y, a futuro, Wallet y Red Protegida).
+// La app es de "entrada libre": analizar y aprender funcionan sin cuenta. La
+// cuenta es OPCIONAL y solo se exige para la Red Protegida y para que un
+// reporte cuente en la base comunitaria (sin cuenta queda en el historial local).
 //
 // Fuente de verdad de "hay cuenta activa": sessionStorage "fishintt_user", que
 // el login (real o demo) escribe y el logout borra. Un invitado que entra libre

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {
-  ArrowLeft, User, Mail, Phone, Camera, LogOut, Shield, Award,
+  ArrowLeft, User, Mail, Phone, LogOut, Shield, Award,
   Edit3, Save, X, Flag, BookOpen, Moon, Sun, ClipboardCheck, ChevronRight
 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -222,18 +222,10 @@ export default function PerfilPage() {
             <div className="w-24 h-24 bg-navy-700 text-white rounded-full flex items-center justify-center font-bold text-3xl mx-auto">
               {initials}
             </div>
-            {editing && (
-              <button className="absolute bottom-0 right-0 w-8 h-8 bg-white border-2 border-navy-100 rounded-full flex items-center justify-center text-navy-700 shadow-card">
-                <Camera className="w-4 h-4" />
-              </button>
-            )}
           </div>
-          {editing && (
-            <p className="text-xs text-navy-400">Toca el icono para cambiar foto</p>
-          )}
 
           <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium bg-safe-50 text-safe-900 px-3 py-1.5 rounded-full">
-            <Shield className="w-3.5 h-3.5" /> Usuario Protegido
+            <Shield className="w-3.5 h-3.5" /> {logged ? "Con cuenta" : "Sin cuenta"}
           </div>
         </div>
       </div>
