@@ -199,13 +199,34 @@ function AnalizarContent() {
               >
                 Analizar otro enlace
               </button>
-              {result.riskLevel !== "safe" && (
+              {result.riskLevel !== "safe" ? (
                 <Link
                   href={`/reportar?url=${encodeURIComponent(result.url)}`}
                   className="block w-full border-2 border-brand-500 text-brand-500 font-semibold py-3 rounded-2xl text-center hover:bg-brand-50 transition-colors"
                 >
                   Reportar como amenaza
                 </Link>
+              ) : (
+                // «Sin señales» no es «seguro»: el motor no detecta todo, y la
+                // estafa alojada en un sitio limpio solo la cubren los reportes y
+                // la revisión humana. Por eso también se puede reportar aquí, con
+                // menos énfasis. En un sitio oficial no: ningún reporte lo cambia
+                // (ver aplicarComunidad), y ofrecerlo prometería algo falso.
+                // La letra chica describe el mecanismo sin prometer que alguien
+                // revise: «pendiente» no cambia nada si el equipo no revisa.
+                !result.anatomy.isOfficialDomain && (
+                  <div className="text-center">
+                    <Link
+                      href={`/reportar?url=${encodeURIComponent(result.url)}`}
+                      className="inline-block text-sm text-navy-500 hover:text-navy-700 font-medium pt-2 underline"
+                    >
+                      ¿Igual te parece una estafa? Repórtalo
+                    </Link>
+                    <p className="text-xs text-navy-400 mt-1 px-4">
+                      Si tres personas distintas lo reportan, pasa a la cola de revisión del equipo.
+                    </p>
+                  </div>
+                )
               )}
             </div>
           </div>
